@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        div.father{
+            width:800px;
+            height:300px;
+            background-color: red;
+            
+        }
+
+        div.son{
+            width:400px;
+            height:150px;
+            background-color: rebeccapurple;
+            /* margin塌陷现象：如果子盒子和父盒子没有界限，当子盒子设置margin-top，它会将父亲一起拽下来！！！ */
+            margin-top:30px;
+        }
+    </style>
+</head>
+<body>
+    <div class="father">
+        <div class="son">
+
+        </div>
+    </div>
+    
+</body>
+</html>

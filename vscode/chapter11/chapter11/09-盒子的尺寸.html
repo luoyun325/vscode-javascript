@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        div.box01{
+            width:200px;
+            height:200px;
+            padding:100px;
+            background-color: aquamarine;
+        }
+        div.box02{
+            width:0px;
+            height:0px;
+            border:200px solid red;
+            background-color: aquamarine;
+        }
+        div.box03{
+            width:100px;
+            height:100px;
+            padding:50px;
+            border:100px solid red;
+            background-color: aquamarine;
+        }
+
+        div.box04{
+            width:400px;
+            height:400px;
+            padding:50px;
+            /* 盒子的模式：
+                    默认值 内容盒 (content-box)
+                    border-box:边框盒 ,       
+            */
+            box-sizing: border-box;
+            border:50px solid peru;
+            background-color: aquamarine;
+        }
+
+
+    </style>
+</head>
+<body>
+    <div class="box01"></div>
+    <div class="box02"></div>
+    <div class="box03"></div>
+
+    <div class="box04"></div>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        div{
+            width:300px;
+            height:300px;
+        }
+        .one{
+            background-color: red;
+            /* 相当于它飘向空中（左上） */
+
+            /* 当某个元素设置为float时，此时它会让出原来的位置， */
+            float:left;
+        }
+        .two{
+            width:300px;
+            background-color: green;
+            float:left;
+        }
+        /* 希望蓝色块独立一行 */
+        .three{
+            background-color: blue;
+            /* 表示清除浮动带来的影响 */
+            clear:both;
+        }
+        .four{
+            background-color: yellow;
+        }
+    </style>
+</head>
+<body>
+    <div class="one"></div>
+    <div class="two"></div>
+    <div class="three"></div>
+    <div class="four"></div>
+</body>
+</html>

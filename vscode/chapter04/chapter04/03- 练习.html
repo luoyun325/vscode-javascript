@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>客户信息</h1>
+    <form action="" method="get">
+        <p>客户号：<input type="text" name="user"> <input type="button" name="kehu" value="查询/创建客户号"> </p>
+        <p> 姓<input type="text" name="xing"> 名<input type="text" name="ming"></p>
+       
+        <p>拼音姓<input type="text" name="pinyinx"> 拼音名<input type="text" name="pinyinm"></p>
+        <p>
+            证件类型<select name="">
+                <option value="">身份证</option>
+            </select>
+            证件号<input type="text" name="zjh" placeholder="输入证件号">
+        </p>
+        <p>
+            出生日期<input type="text" placeholder="选择日期"> 证件到期日 <input type="text" placeholder="选择日期">
+        </p>
+
+        <p>
+             国籍
+             <select name="country" id="country">
+                <option value="cn">中国</option>
+                <option value="uk">美国</option>
+                <option value="jp">日本</option>
+             </select>
+             手机号: <input type="text" placeholder="请输入手机号">
+        </p>
+    </form>
+</body>
+</html>

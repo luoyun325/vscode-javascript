@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="success.html" onsubmit="return checkAll()">
+        用户名:<input type="text" id="name" onkeyup="checkName()"> <span id="tip1"></span><br>
+        密码:<input type="password" id="pwd" onkeyup="checkPwd()"> <span id="tip2"></span><br>
+        手机号:<input type="text" id="tel" onkeyup="checkTel()"> <span id="tip3"></span><br>
+        <input type="submit" value="注册">
+    </form>
+
+    <script>
+        function checkName(){
+            let name=document.querySelector("#name").value.trim();
+            if(name.length<6){
+                document.querySelector("#tip1").innerHTML="用户名长度必须大于等于6";
+                return false;
+            }else{
+                document.querySelector("#tip1").innerHTML="";
+                return true;
+            }
+        }
+        function checkPwd(){
+            let pwd=document.querySelector("#pwd").value.trim();
+            if(pwd.length>=6&&pwd.length<=18){
+                document.querySelector("#tip2").innerHTML="";
+                return true;
+            }else{
+                document.querySelector("#tip2").innerHTML="密码必须在6-18位之间";
+                return false;
+            }
+        }
+        function checkTel(){
+            let tel=document.querySelector("#tel").value.trim();
+            if(tel.length===11&&isAllNumber(tel)){
+                document.querySelector("#tip3").innerHTML="";
+                return true;
+            }else{
+                document.querySelector("#tip3").innerHTML="手机号格式错误";
+                return false;
+            }
+        }
+
+        function isAllNumber(tel){
+            var flag=true;
+            for(var i=0;i<tel.length;i++){
+                var chr =tel.charAt(i);
+                if(!(chr>='0'&&chr<='9')){
+                    flag=false;
+                    break;
+                }
+            }
+            return flag;
+        }
+        function checkAll(){
+            let flag1=checkName();
+            let flag2=checkPwd();
+            let flag3=checkTel();
+            return flag1&&flag2&&flag3;
+        }
+    </script>
+</body>
+</html>

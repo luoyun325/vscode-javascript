@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+
+        /* 组合起来用 */
+        span[abc] {
+            color:blueviolet;
+        }
+        /* 属性选择器的标志:[] */
+        /* 选中含有abc属性的元素 */
+        [abc] {
+            color:red;
+        }
+
+
+        /* 属性值的等值判断 title属性的值必须为test website */
+        span[title='test website'] {
+                color:chartreuse
+        }
+        /* 选中有href属性，并且属性值是以http开头的span元素 */
+        span[href^='http'] {
+            color:blue;;
+        }
+        /* 选中有href属性，并且属性值是以pdf结尾的span元素 */
+        span[href$='pdf'] {
+            color:yellowgreen;;
+        }
+
+
+
+       
+
+      
+
+    </style>
+</head>
+<body>
+    <p class="demo">
+        <span href="http://www.baidu.com" class="links item first" id="first" >1</span>
+        <span href="" class="links active item" title="test website" target="_blank" >2</span>
+        <span href="sites/file/test.html" class="links item"  >3</span>
+        <span href="sites/file/test.png" class="links item" > 4</span>
+        <span href="sites/file/image.jpg" class="links item" >5</span>
+        <span href="efc" class="links item" title="website link" >6</span>
+        <span href="/a.pdf" class="links item" >7</span>
+        <span href="/abc.pdf" class="links item" >8</span>
+        <span href="abcdef.doc" class="links item" >9</span>
+        <span href="abd.doc" class="linksitem last" id="last" abc="hello">10</span>
+    </p>
+
+    <div abc="world">123</div>
+</body>
+</html>

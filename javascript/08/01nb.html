@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <ul>
+        <li>苏州</li>
+        <li>南京</li>
+        <li>昆山</li>
+        <li>常州</li>
+    </ul>
+    <script>
+        var lis=document.getElementsByTagName("li");
+        for(var i=0;i<lis.length;i++){
+            lis[i].onmouseover=function(){
+                this.innerHTML=this.innerHTML+"nb";
+            }
+            lis[i].onmouseout=function(){
+                this.innerHTML=this.innerHTML.substring(0,2);
+            }
+        }
+    </script>
+</body>
+</html>

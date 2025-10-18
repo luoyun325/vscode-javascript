@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="./js/jquery.js"></script>
+</head>
+<body>
+    <ul>
+        <li>卢卡</li>
+        <li id = "current">詹姆斯</li>
+        <li>西亚卡姆</li>
+    </ul>
+
+    <button id = "addElement1">添加子元素1</button>
+    <button id = "addElement2">添加子元素2</button>
+    <button id = "addElement3">插入节点</button>
+    <button id = "addElement4">插入节点</button>
+    <button id = "replaceElement5">替换节点</button>
+    <button id = "cloneElement6">复制节点</button>
+    <button id = "deleteBtn">删除节点</button>
+
+
+    <!-- <script>
+        $("ul").click(function(){
+            alert("hello");
+        })
+
+      
+        $(function(){
+
+            $("#addElement1").click(function(){
+                //在父元素的末尾追加子元素
+                //$("ul").append($("<li>杨翰森</li>"));
+                //将子元素追加父元素的末尾
+                $("<li>杨翰森</li>").appendTo($("ul"))
+            })
+
+
+            $("#addElement2").click(function(){
+                //在父元素的最前面追加子元素
+                //$("ul").prepend($("<li>杨翰森</li>"));
+                //将子元素追加父元素的最前面
+                $("<li>杨翰森</li>").prependTo($("ul"))
+            })
+
+            $("#addElement3").click(function(){
+                //在某个元素的后面追加新的元素
+                //$("#current").after($("<li>顿宝</li>"));
+                $("<li>顿宝</li>").insertAfter($("#current"));
+            })
+
+            $("#addElement4").click(function(){
+                //在某个元素的前面追加新的元素
+                //$("#current").before($("<li>易建联</li>"));
+                $("<li>易建联</li>").insertBefore($("#current"))
+            })
+
+
+            $("#replaceElement5").click(function(){
+                //替换节点
+                //$("#current").replaceWith( $("<li>欧文</li>"))
+                $("<li>欧文</li>").replaceAll($("#current"))
+            })
+
+
+            $("#cloneElement6").click(function(){
+                var el = $("ul").clone(true);
+                $("body").append(el);
+            })
+
+
+            $("#deleteBtn").click(function(){
+                //删除整个节点 [保留事件]
+                //$("ul").detach();
+                //empty表示清空子节点 。原来的ul依然还在页面中
+                //$("ul").empty();
+                //remove删除整个节点
+                let a = $("ul").detach();
+                $("body").append(a);
+            })
+
+
+        })
+
+
+    </script> -->
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=\, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        div.test01{
+            width:500px;
+            height:500px;
+            /* 颜色的取值同之前color一样 */
+            background-color: #178881;
+            /* 默认情况下背景图会发生平铺效果 */
+            background-image:url("./images/ouwen.png");
+            /* 设置背景图的平铺方式
+                background-repeat:
+                默认值：repeat :横向和纵向平铺
+                       no-repeat ：不平铺
+                       repeat-x ：横向平铺
+                       repeat-y ：纵向平铺
+            */
+            background-repeat: no-repeat;
+            /* background-position：背景偏移 
+            
+                参数1：水平偏移   +向右,-向左 
+                参数2：纵向偏移   +向下，-向上
+                方位名词 :center、right、left、bottom、top
+            */
+            background-position: center bottom;
+
+
+            
+        }
+    </style>
+</head>
+<body>
+    <div class="test01"></div>
+</body>
+</html>

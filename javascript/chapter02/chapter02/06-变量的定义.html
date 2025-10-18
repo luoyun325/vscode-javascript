@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //从键盘中分别录入三个变量，分别保存三门课的成绩，打印并输出。
+
+        var englishScore = prompt("请输入英语的成绩:","");
+        var mathScore = prompt("请输入数学的成绩:","");
+        var javaScore = prompt("请输入java的成绩:","");
+
+        //字符串和变量拼接使用+号
+
+        // var info = "英语成绩："+englishScore+",数学成绩:"+mathScore+",java的成绩:"+javaScore;
+
+        var info = `英语成绩：
+                ${englishScore}
+                数学成绩：${mathScore}
+                java成绩：${javaScore}--使用模板字符串的方式输出`
+
+        // document.write("英语成绩:"+englishScore+"<br>");
+        // document.write("数学成绩:"+mathScore+"<br>");
+        // document.write("java成绩:"+javaScore+"<br>");
+
+
+        //document.write(info);
+        console.log(info);
+        
+    </script>
+</body>
+</html>

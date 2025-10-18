@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <ul id="myList">
+        <li>卢卡</li>
+        <li id="current">詹姆斯</li>
+        <li>西亚卡姆</li>
+    </ul>
+
+    <button id="addElement1">添加子元素1</button>
+    <button id="addElement2">添加子元素2</button>
+    <br><br>
+    <button id="addElement3">插入节点</button>
+    <button id="addElement4">插入节点</button>
+    <br><br>
+    <button id="replaceElement5">替换节点</button>
+    <br><br>
+    <button id="cloneElement6">复制节点</button>
+    <br><br>
+    <button id="deleteBtn">删除节点</button>
+
+    <script>
+        const ul = document.getElementById('myList');
+        const current = document.getElementById('current');
+
+        // 添加子元素1
+        document.getElementById('addElement1').onclick = function () {
+            const li = document.createElement('li');
+            li.textContent = '杜兰特';
+            ul.appendChild(li);
+        };
+
+        // 添加子元素2
+        document.getElementById('addElement2').onclick = function () {
+            const li = document.createElement('li');
+            li.textContent = '库里';
+            ul.appendChild(li);
+        };
+
+        // 插入节点3（在当前节点前插入）
+        document.getElementById('addElement3').onclick = function () {
+            const li = document.createElement('li');
+            li.textContent = '保罗';
+            ul.insertBefore(li, current);
+        };
+
+        // 插入节点4（在当前节点后插入）
+        document.getElementById('addElement4').onclick = function () {
+            const li = document.createElement('li');
+            li.textContent = '字母哥';
+            if (current.nextSibling) {
+                ul.insertBefore(li, current.nextSibling);
+            } else {
+                ul.appendChild(li);
+            }
+        };
+
+        // 替换节点
+        document.getElementById('replaceElement5').onclick = function () {
+            const li = document.createElement('li');
+            li.textContent = '科比';
+            ul.replaceChild(li, current);
+        };
+
+        // 克隆节点
+        document.getElementById('cloneElement6').onclick = function () {
+            const clone = current.cloneNode(true);
+            clone.textContent += '（复制）';
+            ul.appendChild(clone);
+        };
+
+        // 删除节点
+        document.getElementById('deleteBtn').onclick = function () {
+            ul.removeChild(current);
+        };
+    </script>
+</body>
+</html>

@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>酒店房间管理系统</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: 'Microsoft Yahei', sans-serif;
+        }
+        h1 {
+            margin-top: 20px;
+        }
+        #time {
+            color: purple;
+            float: right;
+            margin-right: 40px;
+        }
+        .container {
+            display: grid;
+            grid-template-columns: repeat(6, 100px);
+            grid-auto-rows: 100px;
+            gap: 2px;
+            justify-content: center;
+            margin: 20px auto;
+            padding: 10px;
+            border: 4px solid #8b0000; /* 容器边框 */
+            width: fit-content;
+            background-color: #fdfdfd;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        .room {
+            border: 3px solid red;  /* 房间边框更粗 */
+            box-shadow: inset 0 0 5px rgba(255, 0, 0, 0.5); /* 内部边框效果 */
+            background-color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 18px;
+            transition: transform 0.2s;
+        }
+
+        .room:hover {
+            transform: scale(1.05);
+            background-color: #ffeaea;
+        }
+
+        .booked {
+            background-color: lightgray;
+        }
+        #controls {
+            margin-top: 20px;
+        }
+        button {
+            margin: 5px;
+            padding: 5px 15px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>酒店房间管理系统</h1>
+<div id="time">当前时间是：</div>
+
+<div class="container" id="roomContainer"></div>
+
+<div id="controls">
+    <button onclick="bookRoom()">订房</button>
+    <button onclick="cancelRoom()">退房</button>
+    <button onclick="checkRooms()">查房</button>
+</div>
+
+<script>
+    const rooms = [];
+    for (let i = 101; i <= 114; i++) {
+        rooms.push({ number: i, booked: false });
+    }
+
+    const container = document.getElementById("roomContainer");
+
+    function renderRooms() {
+        container.innerHTML = "";
+        rooms.forEach((room, index) => {
+            const div = document.createElement("div");
+            div.className = "room" + (room.booked ? " booked" : "");
+            div.textContent = room.number;
+            div.onclick = () => selectRoom(index);
+            container.appendChild(div);
+        });
+    }
+
+    let selectedIndex = null;
+
+    function selectRoom(index) {
+        selectedIndex = index;
+        alert("已选择房间：" + rooms[index].number);
+    }
+
+    function bookRoom() {
+        if (selectedIndex === null) return alert("请先选择一个房间");
+        if (rooms[selectedIndex].booked) {
+            alert("该房间已被预订！");
+        } else {
+            rooms[selectedIndex].booked = true;
+            alert("预订成功！");
+            renderRooms();
+        }
+    }
+
+    function cancelRoom() {
+        if (selectedIndex === null) return alert("请先选择一个房间");
+        if (!rooms[selectedIndex].booked) {
+            alert("该房间尚未被预订！");
+        } else {
+            rooms[selectedIndex].booked = false;
+            alert("退房成功！");
+            renderRooms();
+        }
+    }
+
+    function checkRooms() {
+        const booked = rooms.filter(r => r.booked).map(r => r.number);
+        const empty = rooms.filter(r => !r.booked).map(r => r.number);
+        alert("已订房间：" + booked.join(", ") + "\n空房间：" + empty.join(", "));
+    }
+
+    function updateTime() {
+        const now = new Date();
+        const timeStr = `当前时间是： ${now.getFullYear()}-${now.getMonth()+1}-${now.getDate()} ${now.toLocaleTimeString()}`;
+        document.getElementById("time").textContent = timeStr;
+    }
+
+    setInterval(updateTime, 1000);
+    updateTime();
+    renderRooms();
+</script>
+
+</body>
+</html>

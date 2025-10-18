@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+
+        //获取到客户端使用浏览器
+        let userAgentInfo = window.navigator.userAgent;
+
+
+        if(userAgentInfo.indexOf("Firefox")!=-1) {
+            console.log("用户使用火狐浏览器");
+        }else if(userAgentInfo.indexOf("Chrome")) {
+            console.log("用户使用谷歌浏览器");
+        }
+        // var str = "helloworld";
+        // var index = str.indexOf("owi");
+        // console.log(index);
+
+
+        let value = window.confirm("确定关闭窗口吗？")
+        if(value) {
+            //
+            window.close();
+        }else{
+            alert("你选择了取消");
+            //s
+            window.open("http://www.baidu.com","");
+        }
+
+
+    </script>
+</body>
+</html>

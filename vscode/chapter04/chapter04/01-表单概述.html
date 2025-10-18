@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!--
+        action:存放表单的提交地址（服务端地址）
+        method:表单的提交方式
+            get:将用户提交信息暴露地址栏上（不太安全），并且数据量的大小有限制。
+            post:后期使用最常见的方式，提交信息不会暴露在地址栏上，数据安全，没有大小限制。
+        enctype:
+            application/x-www-form-urlencoded(默认)
+            multipart/form-data :文件上传时候。
+
+
+    -->
+    <form action="commit.html" method="get">
+            <!--
+                maxlength:控制输入的数据长度
+                size:表示文本框长度 （了解，后期使用css）
+            -->
+            <label> 用户名: <input type="text" value="zhangsan123" name="username" id="hello" maxlength="10" ></label>     <br>
+
+            <label for="mypwd">密码：</label> <input type = "password" id="mypwd" name="pwd" placeholder="please input" > <br>
+
+
+            
+            性别：<input type="radio" name="sex" value="male" checked>男  <input type="radio" name="sex" value="female">女 <input type="radio" name="sex" name="yao">人妖 <br>
+            爱好：<input type="checkbox" name="hobby" value ="basketball" checked="checked">打篮球 <input type="checkbox" checked="checked"  name="hobby" value ="football" >足球 <input type="checkbox" name="hobby" value ="study" > 学习 <br>
+
+            城市：<select name="city">
+                    <option value="nj">南京</option>
+                    <option value="bj" selected>北京</option>
+                    <option value="dj">东京</option>
+                </select> <br>
+            个人简介：<textarea id = "" placeholder="请输入" name="" rows="4" cols="50"></textarea> <br>
+            <input type="hidden" name="identity" id="identity" value="32012219901234361X">
+
+            <!-- 没有功能，功能可以通过js添加 -->
+            <input type="button" value="普通按钮">
+            <!--
+                恢复到表单默认值
+            -->
+            <input type="reset" value="重置">
+            <!-- 提交按钮 -->
+            <input type="submit" value="提交按钮"> <br>
+
+            <!-- 图片按钮，本质就是submit -->
+            <!-- <input type="image" src="./images/1.webp"> -->
+    </form>
+
+    
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        div{
+            width:300px;
+            height:300px;
+            position: absolute;
+        }
+        /* 改变div的堆叠顺序 */
+        .one{
+            background-color: red;
+            left:50px;
+            top:50px;
+            z-index: 9;
+        }
+        .two{
+            background-color: blue;
+            left:120px;
+            top:80px;
+            z-index:10;
+        }
+        .three{
+            background-color: green;
+            left:150px;
+            top:180px;
+            /* z-index的数值越大，它的堆叠级别越高 */
+            z-index:11;
+        }
+        
+    </style>
+</head>
+<body>
+    <div class="one"></div>
+    <div class="two"></div>
+    <div class="three"></div>
+</body>
+</html>

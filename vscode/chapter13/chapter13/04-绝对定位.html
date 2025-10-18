@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        *{
+            padding:0;
+            margin:0;
+        }
+        div.grandpa {
+            width:800px;
+            height:800px;
+            background-color: rebeccapurple;
+           
+        }
+        div.father  {
+            width:400px;
+            height:400px;
+            background-color: aqua;
+         
+        }
+
+        div.son {
+            width:200px;
+            height:200px;
+            background-color: rgb(207, 123, 20);
+            /* 设置为绝对定位 */
+            position: absolute;
+            top:50px;
+            left:50px;
+        }
+    </style>
+
+</head>
+<body>
+    <div class="grandpa">
+        <div class="father">
+            
+            <!-- 
+               绝对定位定位的盒子，参考谁？ 向上找定位的盒子（找到第一个定位的元素，该元素就是它的参考系），如果没找到，一直向上寻找。 一直都找不到（参照body原点）
+            -->
+            <div class="son">
+
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>

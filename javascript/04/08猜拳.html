@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+<script>
+    /*
+        石头、剪刀、布
+        玩家出拳：手动输入
+        电脑出拳：随机
+    */
+    var msg = ""; 
+    //表示玩家出拳
+    var playFist = ""
+    //表示电脑出拳
+    var computerFist=""
+
+    //玩家赢的次数
+    var playVictCount = 0 ;
+    //电脑赢的次数
+    var computerVictCount= 0 ;
+
+    //一共玩了多少次
+    var allCounts = 0 ;
+
+    do{
+        printStar("*",50);
+        console.log("猜拳游戏")
+        console.log("出拳规则：石头、剪刀、布")
+        printStar("*",50);
+        playFist = prompt("请出拳[石头、剪刀、布]");
+        //value用于电脑产生随机数=>模拟电脑出拳
+        var value = Math.random();
+        if(value<=0.3333) {
+            computerFist="石头";
+        }else if(value>=0.6666) {
+            computerFist="剪刀";
+        }else{
+            computerFist="布"
+        }
+        console.log("玩家出拳："+playFist);
+        console.log("电脑出拳:"+computerFist);
+        console.log("正在比较中....");
+
+        if((playFist==='石头'&&computerFist==='剪刀') || (playFist==='剪刀'&&computerFist==='布') || (playFist==='布'&&computerFist==='石头')) {
+            console.log("恭喜玩家赢了");
+            playVictCount++;
+        }else if(playFist===computerFist) {
+            console.log("平局");
+        }else{
+            console.log("对不起，你输了");
+            computerVictCount++ ; 
+        }
+        allCounts++ ;
+        msg = prompt("是否继续(y/n)");
+      
+        if(!(msg==='y')) {
+            break;
+        }
+       
+
+    }while(true);
+
+    console.log("游戏结束");
+    console.log("对局次数："+allCounts);
+    console.log("你赢了："+playVictCount);
+    console.log("电脑赢了："+computerVictCount);
+    
+
+
+
+
+    // var value = Math.random();
+    // var computerFist=""
+    
+
+    //要求统计玩家一共玩了多少次，每次谁赢谁输。 
+
+
+
+</script>
+</body>
+</html>

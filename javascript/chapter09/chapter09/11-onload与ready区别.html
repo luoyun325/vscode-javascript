@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="js/jquery.js"></script>
+    
+    
+</head>
+<body>
+    <img src="http://www.baidu.com/12312.png" alt="">
+    <img src="http://www.baidu.com/12311231232.png" alt="">
+    <img src="http://www.baidu.com/12123123123312.png" alt="">
+    <img src="http://www.baidu.com/12123123sdfasdf312.png" alt="">
+
+    <img src="http://www.baidu.com/12v312.png" alt="">
+    <img src="http://www.baidu.com/12312.png" alt="">
+    <img src="http://www.baidu.com/123xcvzvzxv12.png" alt="">
+    <img src="http://www.baidu.com/sdfasd.png" alt="">
+    <img src="http://www.baidu.com/12xcvx312.png" alt="">
+    <img src="http://www.baidu.com/1sdasdff2312.png" alt="">
+    <img src="http://www.baidu.com/123dsaf12.png" alt="">
+    <img src="http://www.baidu.com/12vfcvzxc312.png" alt="">
+    <img src="http://www.baidu.com/123fasdf12.png" alt="">
+    <img src="http://www.baidu.com/asf.png" alt="">
+
+
+
+    <img src="http://www.baidu.com/12sdfasdfasdfas312.png" alt="">
+    <img src="http://www.baidu.com/12311dfasdfasd231232.png" alt="">
+    <img src="http://www.baidu.com/1212fasdfasd3123123312.png" alt="">
+    <img src="http://www.baidu.com/12123123sdfasdf312.png" alt="">
+
+    <img src="http://www.baidu.com/12v31sadafsadfsadf2.png" alt="">
+    <img src="http://www.baidu.com/1231sdafasdfsad2.png" alt="">
+    <img src="http://www.baidu.com/123fsadfsadfxcvzvzxv12.png" alt="">
+    <img src="http://www.baidu.com/sdfdfasdfsdasd.png" alt="">
+    <img src="http://www.baidu.com/12xasfsafsdfascvx312.png" alt="">
+    <img src="http://www.baidu.com/1sdasdff2312.png" alt="">
+    <img src="http://www.baidu.com/123dssadfsadadfsaf12.png" alt="">
+    <img src="http://www.baidu.com/12vffsadfcvzxc312.png" alt="">
+    <img src="http://www.baidu.com/123fasadfasdfasdfsdf12.png" alt="">
+    <img src="http://www.baidu.com/asasdfasdff.png" alt="">
+    <script>
+        var startTime = new Date().getTime();
+        window.onload=function(){
+            var endTime = new Date().getTime(); //new Date().getTime()+889
+            console.log("window.onload:"+(endTime-startTime))  //889
+        }
+      
+        $(document).ready(function(){
+            var endTime = new Date().getTime();   //new Date().getTime()+4
+            console.log("document.ready:"+(endTime-startTime))
+        })
+        $(document).ready(function(){
+           
+            console.log("hello")
+        })
+
+
+        $(function(){
+            console.log("world")  
+        })
+    </script>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* 默认的样式去掉 */
+        *{
+            margin:0;
+            padding:0;
+            box-sizing: border-box;
+            list-style:none;
+        }
+        html{
+            color:#666;
+
+        }
+        body{
+            padding-top:50px;
+            padding-left:50px;
+        }
+        div.content{
+           width:300px;
+           /* 一个容器的高度由内容决定 */
+           background-color: transparent;
+        }
+        div.content>h2{
+            background: linear-gradient(#d3d3ff,white);
+            height:50px;
+            line-height: 50px;
+            font-weight: 400;
+            font-size:18px;
+            padding-left:10px;
+            background-clip: padding-box;
+        }
+        ul{
+            border :1px solid #ccc;
+            padding-left:4px;
+            border-top:2px dashed #d3d3ff;
+
+        }
+        ul>li{
+            font-size:12px;
+            padding: 5px 0px; 
+           
+        }
+        ul>li:hover{
+            color:darkred;
+            cursor: pointer;
+        }
+
+
+    </style>
+</head>
+<body>
+    <div class="content">
+        <h2>京东快报</h2>
+        <ul>
+            <li><b>[特惠]</b>海飞丝去屑....</li>
+            <li><b>[公告]</b>海飞丝去屑....</li>
+            <li><b>[特惠]</b>海飞丝去屑....</li>
+            <li><b>[公告]</b>小米电视携手雷军....</li>
+        </ul>
+    </div>
+</body>
+</html>

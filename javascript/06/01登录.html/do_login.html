@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+<script>
+    // users 保存了已经注册好的用户信息
+    var users = [
+        {
+            name: "zhangsan",
+            pwd: "123456"
+        }
+    ];
+    
+    function checkUser() {
+        var queryString = location.search.substring(1); // 去掉问号 ?
+    
+        // 拆分 queryString
+        var infos = queryString.split("&");
+        var username = "";
+        var pwd = "";
+    
+        for (var i = 0; i < infos.length; i++) {
+            var info = infos[i];
+            var mess = info.split("=");
+        
+            if (mess[0] === "username") {
+                username = mess[1];
+            } else if (mess[0] === "pwd") {
+                pwd = mess[1];
+            }
+        }
+    
+        console.log(username, pwd);
+    
+        var isLogin = false;
+        for (var i = 0; i < users.length; i++) {
+            if (users[i].name === username && users[i].pwd === pwd) {
+                isLogin = true;
+                break;
+            }
+        }
+    
+        // location 对象跳转
+        if (isLogin) {
+            location.href = "success.html";
+        } else {
+            location.href = "login.html";
+        }
+    }
+</script>
+
+</body>
+</html>

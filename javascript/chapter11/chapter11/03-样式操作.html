@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+       .cls1{
+            width:100px;
+            height:100px;
+       }
+       .cls2{
+            background-color: aqua;
+       }
+       .cls3{
+            border: 5px solid rebeccapurple;
+       }
+    </style>
+</head>
+<body>
+    <div id = "box">测试</div>
+
+    <script src="./js/jquery.js"></script>
+
+    <script>
+        //样式设置
+        // $("#box").css({
+        //     background:"deeppink",
+        //     border:"1px solid black"
+        // })
+        $("#box").click(function(){
+            $(this).toggleClass("cls1 cls2 cls3")
+        })
+    </script>
+</body>
+</html>

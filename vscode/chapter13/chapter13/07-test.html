@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        div.container{
+            width:1080px;
+            height:420px;
+            /* 父亲使用相对定位 */
+            position: relative;
+            overflow: hidden;
+        }
+        div.num {
+            /* 儿子使用绝对定位 */
+
+            /* 【子绝父相】 */
+            position: absolute;
+            right:20px;
+            bottom:20px;
+            width:300px;
+            height:30px;
+            z-index:99
+        }
+        div.num a {
+            display: block;
+            float:left;
+            width:30px;
+            height:30px;
+            border: 1px solid red;
+            text-align: center;
+            line-height: 30px;
+            color:white;
+            text-decoration: none;
+        }
+        div.num a:nth-child(1),div.num a:nth-child(2) {
+            border-right:0px ;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div id = "one"><img src="./images/1.jpg" alt=""></div>
+        <div class="num">
+            <a href="#">1</a>
+            <a href="#">2</a>
+            <a href="#">3</a>
+        </div>
+    </div>
+</body>
+</html>

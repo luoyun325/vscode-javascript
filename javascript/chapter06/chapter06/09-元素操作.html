@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <ul id = "donghuapian">
+        <li>灌篮高手</li>
+        <li id = "zuqiu">足球小将</li>
+        <li>熊出没</li>
+    </ul>
+</body>
+
+
+    <script>
+        var ul = document.getElementById("donghuapian");
+        var myli = document.querySelector("#zuqiu");
+        var newLi = document.createElement("li");
+        newLi.innerHTML="随便玩玩";
+        //在某个元素的前面添加
+        ul.insertBefore(newLi,myli);
+
+       
+    </script>
+</html>

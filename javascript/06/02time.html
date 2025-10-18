@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="time"></div>
+    <script>
+
+        function getChineseDate() {
+        var dateObj = new Date();
+        //获取年份
+        var year = dateObj.getFullYear();
+        //获取月份 [手动+1]
+        var month = dateObj.getMonth() + 1;
+        //获取天数
+        var date = dateObj.getDate();
+        //时
+        var hour = dateObj.getHours();
+        //分
+        var minutes = dateObj.getMinutes();
+        //秒
+        var seconds = dateObj.getSeconds();
+        //星期
+        var day = dateObj.getDay();
+        var dateInfo = year + "-" + addZero(month) + "-" + addZero(date) + " " + addZero(hour) + ":" + addZero(minutes) + ":" + addZero(seconds);
+        return dateInfo;
+        }
+
+        // Helper function to add leading zero to single-digit numbers
+        function addZero(num) {
+           return num < 10 ? "0" + num : num;
+        }
+
+        function fn(){
+            var str=getChineseDate();
+            var divObj=document.getElementById("time");
+            divObj.innerHTML=str;
+        }
+        fn();
+        var value=setInterval(fn,1000);
+    </script>
+</body>
+</html>

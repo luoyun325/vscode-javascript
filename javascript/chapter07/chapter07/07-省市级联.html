@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <script>
+        var provincesData = [
+            {
+                "provinceId":"p00",
+                "provinceName":"请选择省份",
+                citys:[
+                    {
+                        cid:"c00",
+                        cname:"请选择城市",
+                        parentId:"p00"
+                    }
+                ]
+            },
+            {
+                provinceId:"p01",
+                provinceName:"江苏省",
+                citys:[
+                    {
+                        cid:"c01",
+                        cname:"南京",
+                        parentId:"p01"
+                    },
+                    {
+                        cid:"c02",
+                        cname:"苏州",
+                        parentId:"p01"
+                    },
+                    {
+                        cid:"c03",
+                        cname:"泰州",
+                        parentId:"p01"
+                    },
+                    {
+                        cid:"c04",
+                        cname:"无锡",
+                        parentId:"p01"
+                    },
+                    {
+                        cid:"c05",
+                        cname:"南通",
+                        parentId:"p01"
+                    }
+
+                ]
+            },
+            {
+                provinceId:"p02",
+                provinceName:"安徽省",
+                citys:[
+                    {
+                        cid:"c06",
+                        cname:"合肥",
+                        parentId:"p02"
+                    },
+                    {
+                        cid:"c07",
+                        cname:"芜湖",
+                        parentId:"p02"
+                    },
+                    {
+                        cid:"c08",
+                        cname:"马鞍山",
+                        parentId:"p02"
+                    },
+                    {
+                        cid:"c09",
+                        cname:"滁州",
+                        parentId:"p02"
+                    }
+                ]
+            },
+            {
+                provinceId:"p03",
+                provinceName:"浙江省",
+                citys:[
+                    {
+                        cid:"c10",
+                        cname:"杭州",
+                        parentId:"p02"
+                    },
+                    {
+                        cid:"c11",
+                        cname:"宁波",
+                        parentId:"p02"
+                    },
+                    {
+                        cid:"c12",
+                        cname:"义乌",
+                        parentId:"p02"
+                    },
+                    
+                ]
+            }
+
+        ]
+
+        var province = null ; 
+        var citys = null ; 
+
+        window.onload = function(){
+            province =document.createElement("select");
+            citys =document.createElement("select");
+            document.body.appendChild(province);
+            document.body.appendChild(citys);
+            loadProvince();
+            province.addEventListener('change',function(){
+                citys.innerHTML="";
+               //当父级发生改变时，子级也发生变化。
+                var parentId = this.value;
+                let p = findProvinceByParentId(parentId);
+                var allCitys = p.citys;
+
+                for(var i = 0 ;i<allCitys.length;i++) {
+                    var c = new Option(allCitys[i].cname,allCitys[i].cid);
+                    citys.appendChild(c);
+                }
+            })
+        }
+
+        function loadProvince(){
+            for(var i = 0;i<provincesData.length;i++) {
+                var proObj = provincesData[i];
+                var p = new Option(proObj.provinceName,proObj.provinceId);
+                province.appendChild(p);
+            }
+            var defaultCity = provincesData[0].citys[0];
+            citys.appendChild(new Option(defaultCity.cname,defaultCity.cid))
+       } 
+
+        function findProvinceByParentId(id){
+            var p = null ; 
+            for(var i = 0 ; i<provincesData.length;i++) {
+                
+                if(id===provincesData[i].provinceId) {
+                    p = provincesData[i] ; 
+                    break;
+                }
+            }
+            return  p;
+        }
+
+       
+
+
+    </script>
+</body>
+</html>

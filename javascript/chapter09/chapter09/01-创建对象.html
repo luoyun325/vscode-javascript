@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+
+        //创建对象
+        var obj =  new Object();
+        //为对象添加属性
+        obj.name = "张三";
+        obj.age = 15 ; 
+
+        //为对象添加方法
+        obj.sayHello = function(){
+            console.log("正在说hello");
+            //this:表示当前对象。
+            console.log(this.name,this.age);
+        }
+        //调用方法
+        obj.sayHello();
+
+        //构建一个函数，这个函数的作用就是构建对象=>工厂模式
+        function createObject(name,age) {
+            var obj =  new Object();
+            //为对象添加属性
+            obj.name = name;
+            obj.age = age ; 
+            //为对象添加方法
+            obj.sayHello = function(){
+                console.log("正在说hello");
+                //this:表示当前对象。
+                console.log(this.name,this.age);
+            }
+            return obj ; 
+        }
+
+        console.log("============================")
+        
+        
+        var obj1 = createObject("黄飞鸿",15);
+        var obj2 = createObject("王五",20);
+        var obj3 = createObject("赵六",22);
+
+
+        obj1.sayHello();
+
+        obj2.sayHello();
+        
+        obj3.sayHello();
+        
+
+
+
+    </script>
+</body>
+</html>

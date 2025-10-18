@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>制作YY安全中心登录框特效 </title>
+	<script type="text/javascript" src="./js/jquery.js"></script>
+	<style type="text/css">
+		* {
+			margin: 0px;
+			padding: 0px;
+			font-size: 12px;
+		}
+
+		#login {
+			position: relative;
+			height: 282px;
+			width: 494px;
+			background: url(images/bglog.jpg) no-repeat;
+		}
+
+		#login input.text {
+			position: absolute;
+			height: 26px;
+			line-height: 26px;
+			color: #999;
+			width: 207px;
+		}
+
+		.username {
+			left: 183px;
+			top: 105px;
+		}
+
+		.passwrd {
+			left: 183px;
+			top: 145px;
+		}
+
+		input.btn {
+			position: absolute;
+			left: 183px;
+			top: 190px;
+			height: 32px;
+			line-height: 32px;
+			width: 100px;
+			background: url(images/btn.jpg) no-repeat;
+			border: none;
+		}
+	</style>
+	<script type="text/javascript">
+		$(function(){
+			//用户名
+			$("[name='username']").blur(function(){
+				if($(this).val()==='') {
+					$(this).val('通行账号/邮箱')
+				}
+			}).focus(function(){
+				if($(this).val()==='通行账号/邮箱') {
+					$(this).val('')
+				}
+			})
+			//密码
+			$("[name='passwrd']").blur(function(){
+				if($(this).val()==='') {
+					$(this).val('密码')
+				}
+			}).focus(function(){
+				if($(this).val()==='密码') {
+					$(this).val('')
+				}
+			})
+		})
+
+	</script>
+</head>
+
+<body>
+	<div id="login">
+		<form>
+			<input type="text" name='username' class='text username' value="通行账号/邮箱" />
+			<input type="text" name='passwrd' class='text passwrd' value="密码" />
+			<input type="submit" name='sub' class='btn' value=" " />
+		</form>
+	</div>
+
+</body>
+
+</html>

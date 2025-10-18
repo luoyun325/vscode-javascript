@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        input{
+            outline: none;
+        }
+    </style>
+</head>
+<body>
+    <input type="text" id = "inp" />
+    <script>
+        var inp = document.querySelector("#inp");
+        //获得焦点
+        inp.addEventListener('focus',function(){
+            this.style.border="1px solid red"
+        })
+        //失去焦点
+        inp.addEventListener("blur",function(){
+            //其它的样式css怎么写，到了js中依然还是那么写
+            this.style.border="1px solid black"
+            //复合属性的写法稍微要改变
+            this.style.backgroundColor="red";
+        })
+    </script>
+</body>
+</html>

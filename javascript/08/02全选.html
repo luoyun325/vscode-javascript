@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="checkbox" value="全选" id="all">全选 <br>
+    <input type="checkbox" value="饭选" id="fan">反选 <br>
+    <input type="checkbox" name="hobby" value="打篮球"> 打篮球 <br>
+    <input type="checkbox" name="hobby" value="踢足球"> 踢足球 <br>
+    <input type="checkbox" name="hobby" value="打乒乓球"> 打乒乓球 <br>
+<script>
+    (function () {
+            let allCheckbox = document.querySelector("#all");
+            let fanCheckbox = document.querySelector("#fan");
+            let hobbiesCheckbox = document.getElementsByName("hobby");
+
+            // 对全选按钮做监听
+            allCheckbox.addEventListener('click', function () {
+                for (var i = 0; i < hobbiesCheckbox.length; i++) {
+                    hobbiesCheckbox[i].checked = allCheckbox.checked;
+                }
+            });
+        
+            // 为每个子项绑定单击事件
+            for (var i = 0; i < hobbiesCheckbox.length; i++) {
+                hobbiesCheckbox[i].addEventListener('click', function () {
+                    // 全选状态的复选框
+                    allCheckbox.checked = isAllChecked();
+                });
+            }
+        
+            // 就是用来判断所有子项是否都选中了
+            function isAllChecked() {
+                let isAll = true;
+                for (var i = 0; i < hobbiesCheckbox.length; i++) {
+                    if (hobbiesCheckbox[i].checked === false) {
+                        isAll = false;
+                        break;
+                    }
+                }
+                return isAll;
+            }
+        
+            fanCheckbox.addEventListener('click', function () {
+                for (var i = 0; i < hobbiesCheckbox.length; i++) {
+                    // 对自身值取反
+                    hobbiesCheckbox[i].checked =!hobbiesCheckbox[i].checked;
+                    allCheckbox.checked = isAllChecked();
+                }
+            });
+        })();
+</script>
+</body>
+</html>

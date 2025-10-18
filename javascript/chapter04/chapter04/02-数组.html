@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //创建一个数组
+        var array = new Array(10)
+        //给数组的元素赋值
+        array[0]=12
+        array[1]= "abc"
+        array[2]=  new Date().toLocaleString();
+        //越界
+        array[100] = "天下无敌"
+     
+        console.log("数组的最后一个元素:"+array[3])
+        //数组的长度由最后一个下标决定。
+        console.log("数组的长度："+array.length)
+
+        console.log(array)
+
+
+        var array2 = [] 
+        array2[0]="helloworld"
+        array2[1] = "abc"
+        array2[2] = "789"
+        console.log(array2)
+
+    </script>
+</body>
+</html>

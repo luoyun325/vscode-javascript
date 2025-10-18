@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //需求输入两个数字，求两个数字的和
+        var num1 = +prompt("请输入第一个数字:","");
+        var num2 = +prompt("请输入第二个数字:","");
+
+
+        
+        //isNaN函数用来判断是否是一个非数字，非数字的时候返回true   
+        console.log(isNaN(num1));
+        console.log(isNaN(num2));
+
+        if(isNaN(num1) || isNaN(num2)) {
+            alert("输入不合法")
+        }else{
+            console.log(num1+num2);
+        }
+    </script>
+</body>
+</html>

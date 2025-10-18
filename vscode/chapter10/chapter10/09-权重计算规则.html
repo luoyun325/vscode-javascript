@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* 继承的权重最低 0 */
+        div{
+            color:red;
+        }
+        /* 0001 */
+        p{
+            color:green;
+        }
+        /* 0010 */
+        .abc{
+            color:blue
+        }
+        /* 0011 */
+        p.abc{
+            color:orange;
+        }
+        /* 0011 */
+        p.dfg{
+            color:aqua;
+        }
+        /* 0100 */
+        #hahaha{
+            color:deeppink;
+        }
+        /* 0101 */
+        p#hahaha{
+            color:blueviolet;
+        }
+        /* 0112 */
+        div#container p.abc{
+            color:chartreuse;
+        }
+        /* 总体规则：谁描述的越精细，就使用谁的样式。 */
+        /* 0212 */
+        div#container p#hahaha.abc{
+            color:darkblue;
+            font-size:88px;
+        }
+        
+
+    </style>
+</head>
+<body>
+    <!--
+        1000
+    -->
+    <div id="container">
+        <p id="hahaha"  class="abc dfg">
+            中国
+        </p>
+    </div>
+</body>
+</html>

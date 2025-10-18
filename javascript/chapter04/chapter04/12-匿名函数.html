@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <script>
+        //当某些函数只需要执行一次的时候，没必要给名字=>匿名函数
+        (function (){
+            console.log("匿名函数111===111")
+        })();  //此处分号必须由
+
+        
+        (function(){
+            console.log("匿名函数222===222")
+        }());
+
+        (function(){
+            console.log("匿名函数333===333")
+        }())
+        console.log("呵呵")
+    
+    </script>
+
+</body>
+</html>

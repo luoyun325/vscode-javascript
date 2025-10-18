@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button onclick="test01()">按钮1</button>
+   
+    <script>
+        function test01(){
+            alert("Test01");
+        }
+    </script>
+
+
+    <button id="btn2">按钮2</button>
+    <script>
+        var btn2 =document.getElementById("btn2")
+        btn2.onclick=function (){
+            alert("btn2");
+        }
+    </script>
+
+
+    <button id="btn3">按钮3</button>
+
+
+    <script>
+        var btn3 = document.getElementById("btn3");
+        btn3.addEventListener('click',function(){
+            alert("helloworld");
+        })
+    </script>
+
+
+
+
+</body>
+</html>

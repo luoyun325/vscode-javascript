@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="./util.js"></script>
+</head>
+<body>
+    <script>
+        var links=[
+            {
+                name:"zhang",
+                tel:12334566789
+            },
+            {
+                name:"li",
+                tel:35156123456
+            }
+        ]
+
+
+
+        // console.log(printLinks(links))
+
+        do{
+            var tips=prompt(`
+                         联系人管理操作
+            ---------------------------------------
+            1、查看所有联系人
+            2、添加联系人
+            3、删除联系人
+            4、修改联系人
+            5、退出
+            ---------------------------------------
+            `)
+
+            switch (tips){
+                case "1":
+                    console.log(printLinks(links));break;
+                case "2":
+                    add();break;
+                case "3":
+                case "4":
+                case "5":break;
+            }
+            if(tips==="5"){
+                break;
+            }
+        }while(true);
+        console.log("程序结束")
+
+
+
+
+
+        function deleteMan(){
+
+        }
+    </script>
+</body>
+</html>

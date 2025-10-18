@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!--
+    <input type="text" onclick = "hello(this)">
+    <script>
+        function hello(obj) {
+            console.log(obj);
+        }
+    </script> 
+    
+
+
+
+    <script>
+
+        function sayHello(){
+            console.log("当前方法中的this:",this);
+        }
+
+        sayHello();
+
+    </script>
+    -->
+    <script>
+
+        var obj = new Object();
+        obj.name = "zhangsan";
+        obj.sayHello = function(){
+            console.log(this);
+        }
+        //调用
+        obj.sayHello();
+
+    </script>
+
+</body>
+</html>

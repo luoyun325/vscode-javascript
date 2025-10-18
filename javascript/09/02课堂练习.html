@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>使用jQuery变换网页效果</title>
+<script type="text/javascript" src="jquery.js" ></script>
+<script type="text/javascript">
+
+</script>
+<style>
+    h1,p{
+        cursor: pointer;
+    }
+</style>
+</head>
+<body>
+ 	<h1>你是人间的四月天</h1>
+    <p>
+    笑响亮了四面风<br/>
+    轻灵在春的光艳中交舞看变<br/>
+    你是一月早天的云烟<br/>
+    黄昏吹着风的软<br/>
+    ....<br/>
+    <a href="#" >点击查看全部</a><br/>
+    <img src="./images/book.gif" />
+    </p>
+    
+<script type="text/javascript">
+            $(document).ready(function(){
+            // 给元素添加类选择
+            // $("h1").addClass("hover");
+            // $("h1").css("color","red")
+            //        .css("background","pink")
+            //        .css("width","800px")
+            //        .css("height","80px")
+            //        .css("line-height","80px")
+            //        .css("text-align","center");
+            $("h1").click(function(){
+                $("h1").css("color","red")
+            })
+            $("p").click(function(){
+                $("p").css("height","50px")
+                      .css("background","pink")
+                      .css("font-size","30px")
+            })
+            $("img").click(function(){
+                $("img").css("width","40")
+            })
+        })
+</script>
+
+</body>
+</html>

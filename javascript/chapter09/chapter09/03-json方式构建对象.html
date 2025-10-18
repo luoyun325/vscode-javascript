@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+    <script>
+
+        var obj = {
+            name:"张三",
+            age:15,
+            sayHello:function(){
+                console.log(this);
+                console.log(this.name,this.age);
+            }
+        }
+        //调用对象方法
+        obj.sayHello();
+    </script>
+
+</body>
+</html>

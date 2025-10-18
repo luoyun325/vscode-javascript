@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        
+    </style>
+</head>
+<body>
+    <ul>
+        <li>苏州</li>
+        <li>南京</li>
+        <li>泰州</li>
+        <li>盐城</li>
+    </ul>
+
+
+    <script>
+        var lis = document.getElementsByTagName("li");
+        for(var i =0 ; i<lis.length;i++) {
+            //鼠标移入
+            lis[i].onmouseover=function(){
+                this.innerHTML=this.innerHTML+"-牛逼";
+            }
+            //鼠标离开的
+            lis[i].onmouseout=function(){
+                this.innerHTML=this.innerHTML.substring(0,2);
+            }
+        }
+    </script>
+
+</body>
+</html>

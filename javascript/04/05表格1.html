@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        table{
+            /* border: 1px solid black; */
+            border-collapse: collapse;
+        }
+    </style>
+</head>
+<body>
+    <table border="1">
+        <tr>
+            <td>姓名</td>
+            <td>年龄</td>
+        </tr>
+        <!-- <tr>
+            <td>姓名</td>
+            <td>年龄</td>
+        </tr> -->
+    </table>
+    <script>
+        var stus=[];
+        console.log(typeof stus);   
+        var stu01={
+            name:"zhangsan",
+            age:15
+        }
+        var stu02={
+            name:"zhang",
+            age:16
+        }
+        var stu03={
+            name:"san",
+            age:18
+        }
+        stus[0]=stu01;
+        stus[1]=stu02;
+        stus[2]=stu03;
+        console.log(stus);
+        document.write(
+            `
+                <table border="1">
+                    <tr>
+                        <td>姓名</td>
+                        <td>年龄</td>
+                    </tr>
+            `
+        )
+        var trstr=``;
+        for(var i=0;i<stus.length;i++){
+            var s=stus[i];
+            trstr=trstr+`<tr>
+                            <td>${s.name}</td>
+                            <td>${s.age}</td>
+                        </tr>`
+        }
+        document.write(trstr);
+        document.write(`</table>`)
+    </script>
+</body>
+</html>

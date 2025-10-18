@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        table{
+            border-collapse: collapse;
+            ;
+        }
+    </style>
+</head>
+<body>
+    
+
+    <table border="1" width="800px" height="300px;"  align="center">
+        <tr align="center">
+            <td>学号</td>
+            <td>姓名</td>
+            <td>性别</td>
+            <td>家庭住址</td>
+        </tr>
+        <tr align="center">
+            <td>s01</td>
+            <td>张三</td>
+            <td>男</td>
+            <td>南京</td>
+        </tr>
+        <tr align="center">
+            <td>s02</td>
+            <td>里斯</td>
+            <td>男</td>
+            <td>南京</td>
+        </tr>
+        <tr align="center">
+            <td>s03</td>
+            <td>王武</td>
+            <td>男</td>
+            <td>南京</td>
+        </tr>
+        <tr align="center">
+            <td>s04</td>
+            <td>赵六</td>
+            <td>男</td>
+            <td>南京</td>
+        </tr>
+        <tr align="center">
+            <td>s01</td>
+            <td>张三</td>
+            <td>男</td>
+            <td>南京</td>
+        </tr>
+        <tr align="center">
+            <td>s02</td>
+            <td>里斯</td>
+            <td>男</td>
+            <td>南京</td>
+        </tr>
+        <tr align="center">
+            <td>s03</td>
+            <td>王武</td>
+            <td>男</td>
+            <td>南京</td>
+        </tr>
+        <tr align="center">
+            <td>s04</td>
+            <td>赵六</td>
+            <td>男</td>
+            <td>南京</td>
+        </tr>
+    </table>
+    <script src="./js/jquery.js"></script>
+
+    <script>
+
+        // var trs = document.querySelectorAll("tr");
+        // for(var i= 0 ;i<trs.length;i++) {
+        //     if(i%2==0) {
+        //         trs[i].style.background="#ccc"
+        //     }else{
+        //         trs[i].style.background="pink"
+        //     }
+        // }
+
+
+        $("tr:even").css("background","green");
+        $("tr:odd").css("background","deeppink");
+        
+    </script>
+</body>
+</html>

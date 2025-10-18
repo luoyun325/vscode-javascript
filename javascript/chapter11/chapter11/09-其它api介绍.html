@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="./js/jquery.js"></script>
+</head>
+<body>
+    <ul>
+        <li>卢卡</li>
+        <li id = "current">詹姆斯</li>
+        <li>西亚卡姆</li>
+    </ul>
+
+
+
+    <script>
+        $(function(){
+            // console.log($("ul").children());
+            // console.log($("ul").parent())
+            // console.log($("ul").parents())
+
+
+            $("ul").children().each(function(index,el) {
+                console.log(el)
+                if(el.innerHTML==='詹姆斯'){
+                    el.innerHTML = "超级巨星-詹姆斯";
+                    //结束迭代
+                    //return false;
+                }
+            })
+
+            //父元素找子元素的方法
+            $("ul").find("li#current").html("找到了");
+
+
+            console.log($("li").filter("#current"))
+
+
+
+        })
+
+    </script>
+</body>
+</html>

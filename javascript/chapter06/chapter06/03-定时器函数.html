@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id = "time"></div>
+
+
+    <script src="js/util.js"></script>
+    <script>
+            function fn(){
+                var str = getChineseDate();
+                var divObj = document.getElementById("time");
+                divObj.innerHTML = str;
+            }
+            fn();
+            //setTimeout(fn,1000);
+            var value = setInterval(fn,1000);
+    </script>
+</body>
+</html>

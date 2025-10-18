@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* 类样式 */
+        .mytable{
+            width:800px;
+            border:1px solid black;
+            border-collapse: collapse;
+        }
+        th,td{
+            border:1px solid black;
+            text-align:center
+        }
+       
+       
+
+    </style>
+</head>
+
+<body>
+    <table class="mytable">
+        <thead>
+            <tr >
+                <th>姓名</th>
+                <th>电话</th>
+                <th>数据操作</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>张三</td>
+                <td>13913369770</td>
+                <td><input type="button" value="删除" onclick="deleteData(this)"></td>
+            </tr>
+            <tr >
+                <td>里斯</td>
+                <td>134131901234</td>
+                <td><input type="button" value="删除" onclick="deleteData(this)"></td>
+            </tr>
+            <tr>
+                <td>王二麻</td>
+                <td>13913369770</td>
+                <td><input type="button" value="删除" onclick="deleteData(this)"></td>
+            </tr>
+            <tr >
+                <td>赵六</td>
+                <td>134131901234</td>
+                <td><input type="button" value="删除" onclick="deleteData(this)"></td>
+            </tr>
+            <tr>
+                <td>小王八</td>
+                <td>13913369770</td>
+                <td><input type="button" value="删除" onclick="deleteData(this)"></td>
+            </tr>
+            <tr >
+                <td>萧敬腾</td>
+                <td>134131901234</td>
+                <td><input type="button" value="删除" onclick="deleteData(this)"></td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+<script>
+    let trs = document.querySelectorAll("tbody tr");
+
+
+    for(var i = 0;i<trs.length;i++) {
+        //鼠标进入到当前行的时候
+        trs[i].onmouseover=function(){
+            this.style.background="#ccc";
+        }
+        //鼠标移除当前行
+        trs[i].onmouseout=function(){
+            this.style.background="white";
+        }
+    }
+
+
+</script>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- <input type="text" onclick="hello(this)">
+    <script>
+        function hello(obj) {
+            console.log(obj);
+        }
+
+        console.log("-----------")
+
+        function sayHello(){
+            console.log("当前方法中的this:",this);
+        }
+        sayHello();
+
+        console.log("-----------")
+
+        var obj = new Object();  // 创建一个空对象
+        obj.name = "zhangsan";   // 给对象添加属性 name
+        obj.sayHello = function(){  
+            console.log(this);    // 这里的 this 指向调用该方法的对象
+        };
+        obj.sayHello();          // 调用方法
+    </script> -->
+    <script>
+        function createObject(name,age) {
+        var obj = new Object();
+        //为对象添加属性
+        obj.name = name;
+        obj.age = age ;
+        //为对象添加方法
+        obj.sayHello = function(){
+        console.log("正在说hello");
+        //this:表示当前对象。
+        console.log(this.name,this.age);
+        }
+        return obj ;
+        }
+        
+    </script>
+</body>
+</html>

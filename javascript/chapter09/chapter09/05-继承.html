@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //父类
+        function Parent(name,age){
+            this.name = name ; 
+            this.age = age ;
+            console.log("Parent",this)
+        }
+        Parent.prototype.info = function(){
+            console.log(this.name,this.age)
+        }
+        //子类
+        function Son(name,age,addr) {
+            console.log("Son的构造中",this);
+            //为当前对象添加一个方法叫method。指向Parent==>对象冒充
+            //Parent.call(this,name,age);
+            Parent.apply(this,[name,age])
+            this.addr = addr ; 
+        }
+        Son.prototype = new Parent;
+        Son.prototype.playBasketBall=function(){
+            console.log(this.name+"正在打篮球");
+            console.log(this.name,this.age)
+        }
+        Son.prototype.info = function(){
+            console.log("子类重写",this.name,this.age,this.addr);
+        }
+        //创建Son对象
+        var s1 = new Son("李元霸",20,"大唐");
+        s1.info();
+        s1.playBasketBall();
+
+    
+    </script>
+</body>
+</html>

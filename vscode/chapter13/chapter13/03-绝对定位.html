@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        div{
+            width:300px;
+            height:300px;
+           
+        }
+        .one{
+            background-color: red;
+        }
+        .two{
+            background-color: green;
+            /* 绝对定位的盒子会脱标，定位的盒子的级别高于普通文档流 */
+            position: absolute;
+            left:100px;
+            top:100px;
+        }
+        .three{
+            background-color: blue;
+            width:400px;
+        }
+       
+    </style>
+</head>
+<body>
+
+    <div class="one"></div>
+    <div class="two"></div>
+    <div class="three"></div>
+
+    
+</body>
+</html>

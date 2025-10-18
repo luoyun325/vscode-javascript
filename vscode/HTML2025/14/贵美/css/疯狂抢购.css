@@ -1,0 +1,135 @@
+div.pro01{
+    border: 1px solid #cccccc;
+    position: absolute;
+    left: 35px;
+    top: 40px;
+}
+div.pro02{
+    border: 1px solid #cccccc;
+    position: absolute;
+    left: 215px;
+    top: 40px;
+}
+div.pro03{
+    border: 1px solid #cccccc;
+    position: absolute;
+    left: 380px;
+    top: 40px;
+}
+div.pro04{
+    border: 1px solid #cccccc;
+    position: absolute;
+    left: 35px;
+    top: 170px;
+}
+div.pro05{
+    border: 1px solid #cccccc;
+    position: absolute;
+    left: 205px;
+    top: 170px;
+}
+div.pro06{
+    border: 1px solid #cccccc;
+    position: absolute;
+    left: 380px;
+    top: 165px;
+}
+div.pro07{
+    border: 1px solid #cccccc;
+    position: absolute;
+    left: 35px;
+    top: 300px;
+}
+div.pro08{
+    border: 1px solid #cccccc;
+    position: absolute;
+    left: 205px;
+    top: 300px;
+}
+div.pro09{
+    border: 1px solid #cccccc;
+    position: absolute;
+    left: 370px;
+    top: 300px;
+}
+        div.pro11{
+            position: absolute;
+            left: 5px;
+            top: 125px;
+            font-size: 12px;
+            width: 165px;
+            height: 33px;
+            text-align: center;
+        }
+        div.pro12{
+            position: absolute;
+            left: 180px;
+            top: 125px;
+            font-size: 12px;
+            width: 165px;
+            height: 33px;
+            text-align: center;
+        }
+        div.pro13{
+            position: absolute;
+            left: 355px;
+            top: 125px;
+            font-size: 12px;
+            width: 165px;
+            height: 33px;
+            text-align: center;
+        }
+        div.pro14{
+            position: absolute;
+            left: 5px;
+            top: 260px;
+            font-size: 12px;
+            width: 165px;
+            height: 33px;
+            text-align: center;
+        }
+        div.pro15{
+            position: absolute;
+            left: 180px;
+            top: 260px;
+            font-size: 12px;
+            width: 165px;
+            height: 33px;
+            text-align: center;
+        }
+        div.pro16{
+            position: absolute;
+            left: 355px;
+            top: 260px;
+            font-size: 12px;
+            width: 165px;
+            height: 33px;
+            text-align: center;
+        }
+        div.pro17{
+            position: absolute;
+            left: 5px;
+            top: 400px;
+            font-size: 12px;
+            width: 165px;
+            height: 33px;
+            text-align: center;
+        }
+        div.pro18{
+            position: absolute;
+            left: 180px;
+            top: 400px;
+            font-size: 12px;
+            width: 165px;
+            height: 33px;
+            text-align: center;
+        }
+        div.pro19{
+            position: absolute;
+            left: 355px;
+            top: 400px;
+            font-size: 12px;
+            width: 165px;
+            height: 33px;
+            text-align: center;
+        }

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="./css/reset.css">
+    <link rel="stylesheet" href="./css/index.css">
+
+    <style>
+        div.header{
+            width:1440px;
+            background-color: #666666;
+            margin:0px auto;
+        }
+        /* 左边的logo区域 */
+        div.header>div.logo{
+            width:240px;
+            height:120px;
+            margin-left:40px;
+            float:left;
+        }
+        /* 右边的导航区域 */
+        div.header>div.nav {
+            width:1150px;
+            height:120px;
+            float:left;
+            
+        }
+
+        .leftnav{
+            width:800px;
+            height:100%;
+            
+            float:left;
+        }
+        .leftnav ul li {
+            width:100px;
+            height:120px;
+            line-height:120px;
+            float:left;
+            margin-left:4px;
+        }
+        .leftnav ul li a:hover{
+            color:blue;
+        }
+        .rightnav{
+            width:350px;
+            height:100%;
+            float:right;
+            padding-top:45px;
+        }
+        .rightnav>.login{
+            border:1px solid #fad65c;
+            border-radius: 15px;
+            width:80px;
+            text-align: center;
+            line-height: 30px;
+            height:30px;
+            float:left;
+            color:#fad65c;
+            margin-right:20px;
+            cursor: pointer;
+        }
+        .rightnav>.supervip{
+            float:left;
+            border:1px solid #fad65c;
+            border-radius: 15px;
+            width:130px;
+            text-align: center;
+            line-height: 30px;
+            height:30px;
+            color:#fad65c;
+            cursor: pointer;
+        }
+        .rightnav div:hover{
+            background-color: #fad65c;
+            color:#be942b;
+        }
+
+
+
+    </style>
+</head>
+<body>
+    
+
+    <div class="header clearfix">
+        <div class="logo"><img src="./images/logo.png" alt="" height="120px"></div>
+        <div class="nav">
+            <div class="leftnav">
+                <ul class="clearfix">
+                    <li><a href="#">功能特权</a></li>
+                    <li><a href="#">游戏特权</a></li>
+                    <li><a href="#">生活特权</a></li>
+                    <li><a href="#">功能特权</a></li>
+                    <li><a href="#">游戏特权</a></li>
+                    <li><a href="#">生活特权</a></li>
+                    <li><a href="#">游戏特权</a></li>
+                </ul>
+            </div>
+            <div class="rightnav">
+                <div class="login">登录</div>
+                <div class="supervip">开通超级会员</div>
+            </div>
+        </div>
+    </div>
+    
+
+    <!-- 
+        结构搭建上面 
+    -->
+</body>
+</html>

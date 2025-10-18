@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!-- disabled属性表示该按钮不可用 -->
+    <button disabled="disabled">测试1</button>
+    <button>测试2</button>
+
+
+    <!--  
+        readonly可以控制表单元素的是否可读 
+        readonly的数据是可以提交到服务器的,disabled对应的元素、控件、标签不会提交到服务端。
+      
+    -->
+    <form action="test.html">
+        身份证:<input type="text" readonly="readonly" name = "identity" value="320122199001103212"> <br>
+        其他数据:<input type="text" value="helloworld" disabled="disabled" name="other"> <br>
+        <button type="submit">提交</button>
+    </form>
+   
+</body>
+</html>

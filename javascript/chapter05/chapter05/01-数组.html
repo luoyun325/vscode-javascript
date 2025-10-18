@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //数组的本质就是对象
+        var array = ["aa","bb","cc"] ;
+        array["name"] = "张三";
+        array["age"] =15 ; 
+        console.log("数组的长度："+array.length)
+        //console.log(array);
+        //对数组的元素进行输出
+        for(var i =0 ;i<array.length;i++) {
+            console.log(array[i])
+        }
+        console.log("===============================")
+        console.log(array)
+        //输出键值对
+        for(var key in array) {
+            console.log(key,array[key]);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+#picture.one{
+    position: absolute;
+    left: 10px;
+    top: 50px;
+}
+#picture.two{
+    position: absolute;
+    left: 310px;
+    top: 50px;
+}
+#picture.three{
+    position: absolute;
+    left: 610px;
+    top: 50px;
+}
+#picture.four{
+    position: absolute;
+    left: 10px;
+    top: 150px;
+}
+#picture.five{
+    position: absolute;
+    left: 310px;
+    top: 150px;
+}
+#picture.six{
+    position: absolute;
+    left: 610px;
+    top: 150px;
+}
+#blue.one{
+    position: absolute;
+    left: 90px;
+    top: 50px;
+}
+#blue.two{
+    position: absolute;
+    left: 390px;
+    top: 50px;
+}
+#blue.three{
+    position: absolute;
+    left: 690px;
+    top: 50px;
+}
+#blue.four{
+    position: absolute;
+    left: 90px;
+    top: 150px;
+}
+#blue.five{
+    position: absolute;
+    left: 390px;
+    top: 150px;
+}
+#blue.six{
+    position: absolute;
+    left: 690px;
+    top: 150px;
+}#gray.one{
+    position: absolute;
+    left: 90px;
+    top: 75px;
+}
+#gray.two{
+    position: absolute;
+    left: 390px;
+    top: 75px;
+}
+#gray.three{
+    position: absolute;
+    left: 690px;
+    top: 75px;
+}
+#gray.four{
+    position: absolute;
+    left: 90px;
+    top: 175px;
+}
+#gray.five{
+    position: absolute;
+    left: 390px;
+    top: 175px;
+}
+#gray.six{
+    position: absolute;
+    left: 690px;
+    top: 175px;
+}

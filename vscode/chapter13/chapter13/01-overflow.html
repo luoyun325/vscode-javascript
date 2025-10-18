@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        html{
+            height:1024px;
+        }
+        .clearfix::after{
+            clear:both;
+            content: "";
+            display: block;
+        }
+
+        div.container{
+            width:1024px;
+            background-color: aqua;
+            margin:20px auto;
+        }
+        div.left{
+            width:200px;
+            height:500px;
+            background-color: pink;
+            float:left;
+        }
+
+        div.right{
+            width:800px;
+            height:500px;
+            background-color: blue;
+            float:left;
+            overflow:hidden;
+        }
+        div.son{
+            width:800px;
+            height:500px;
+            
+        }
+        div.red{
+            background-color: red;
+        }
+        div.green{
+            background-color: green;
+        }
+        div.yellow{
+            background-color: yellow;
+        }
+
+    </style>
+</head>
+<body>
+    <div class = "container clearfix">
+        <div class="left">
+            <a href="#one">红色</a>
+            <a href="#two">绿色</a>
+            <a href="#three">黄色</a>
+        </div>
+        <!-- 通过overflow+锚链接，在一块区域种显示多块数据。 -->
+        <div class="right">
+            <div id = "one" class="son red"></div>
+            <div id = "two" class="son green"></div>
+            <div id = "three" class="son yellow"></div>
+        </div>
+    </div>
+</body>
+</html>

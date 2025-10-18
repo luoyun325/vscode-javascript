@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function printObject() {
+            console.log(this.name);
+            console.log(this.age);
+        }
+
+        window.name = "helloworld";
+        window.age = 15 ; 
+
+
+        printObject();
+
+
+
+        var obj = {
+            name:"小王八",
+            age:22
+        }
+
+        printObject.call(obj);
+        
+
+    </script>
+</body>
+</html>

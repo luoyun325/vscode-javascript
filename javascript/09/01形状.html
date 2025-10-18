@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // 父类：形状
+        class Shape {
+            constructor(name) {
+                this.name = name;
+            }
+        
+            getInfo() {
+                return `图形名称: ${this.name}`;
+            }
+        
+            getPerimeter() {
+                return "请在子类中实现周长计算。";
+            }
+        
+            getArea() {
+                return "请在子类中实现面积计算。";
+            }
+        }
+        
+        // 子类：三角形
+        class Triangle extends Shape {
+            constructor(a, b, c) {
+                super("三角形");
+                this.a = a;
+                this.b = b;
+                this.c = c;
+            }
+        
+            getPerimeter() {
+                return this.a + this.b + this.c;
+            }
+        
+            getArea() {
+                // 海伦公式
+                const s = this.getPerimeter() / 2;
+                return Math.sqrt(s * (s - this.a) * (s - this.b) * (s - this.c));
+            }
+        
+            getInfo() {
+                return `${super.getInfo()}，三边长度: ${this.a}, ${this.b}, ${this.c}`;
+            }
+        }
+        
+        // 子类：长方形
+        class Rectangle extends Shape {
+            constructor(width, height) {
+                super("长方形");
+                this.width = width;
+                this.height = height;
+            }
+        
+            getPerimeter() {
+                return 2 * (this.width + this.height);
+            }
+        
+            getArea() {
+                return this.width * this.height;
+            }
+        
+            getInfo() {
+                return `${super.getInfo()}，宽: ${this.width}, 高: ${this.height}`;
+            }
+        }
+        
+        // 测试
+        const triangle = new Triangle(3, 4, 5);
+        console.log(triangle.getInfo());
+        console.log("周长:", triangle.getPerimeter());
+        console.log("面积:", triangle.getArea());
+        
+        const rectangle = new Rectangle(4, 6);
+        console.log(rectangle.getInfo());
+        console.log("周长:", rectangle.getPerimeter());
+        console.log("面积:", rectangle.getArea());
+
+    </script>
+</body>
+</html>

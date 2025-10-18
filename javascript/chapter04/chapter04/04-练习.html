@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //1、创建数组，为数组的元素赋值。输出这个数组
+        var array = [] ;
+        //手动赋值
+        array[0]="张三";
+        array[1] = "里斯";
+        array[2] = "王五";
+        for(var i = 0 ; i<array.length;i++) {
+            console.log("数组的元素下标:"+i+"-->"+array[i]);
+        }
+
+        console.log("----------------------------")
+    
+        //2、分别使用两种方式静态初始化一个数组。使用循环的方式迭代数组中所有元素
+        var array2 = ["hello","world","helloworld"];
+
+        var j = 0 ; 
+        while(j<array2.length) {
+           console.log(j+"-->"+array2[j]) 
+           j++;
+        }
+
+        //3、创建一个空数组，向数组中添加学生对象。然后数组这个数组中元素
+
+        
+    </script>
+</body>
+</html>

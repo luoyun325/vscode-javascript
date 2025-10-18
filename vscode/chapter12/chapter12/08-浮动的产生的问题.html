@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        div.parent{
+            width:900px;
+            border:2px solid black;
+        }
+       
+        div.s1 {
+            background-color: aqua;
+            width:200px;
+            height: 300px;
+            float:left;
+        }
+        div.s2 {
+            background-color: red;
+            height: 300px;
+            width:200px;
+            float:left;
+        }
+        div.s3 {
+            background-color: green;
+            height: 300px;
+            width:200px;
+            float:left;
+        }
+        div.space{
+            clear:both;
+        }
+        div.header{
+            width:400px;
+            height:50px;
+            background-color: rebeccapurple;
+        }
+
+        .clearfix:before,.clearfix::after{
+            content:'';
+            display: block;
+        }
+        
+        .clearfix::after{
+            clear:both;
+        }
+
+   
+
+
+    </style>
+
+</head>
+<body>
+    <div class="parent clearfix">
+        <div class="s1"></div>
+        <div class="s2"></div>
+        <div class="s3"></div>
+    </div>
+    <div class="header"></div>
+
+</body>
+</html>

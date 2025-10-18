@@ -1,0 +1,30 @@
+h2{
+    color: #003580;
+}
+#main{
+    font-size: 14px;
+    color: #000033;
+}
+.p0{
+    color: red;
+}
+.p1{
+    color: blue;
+}
+.p2{
+    color: orange;
+}
+.p3{
+    color: green;
+}
+.p4{
+    color: orange;
+}
+.p5{
+    width: 100px;height: 160px;
+}
+.p6{
+    width: 200px;height: 130px;
+}
+
+

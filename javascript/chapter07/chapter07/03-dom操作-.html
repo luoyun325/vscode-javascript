@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        /* 类样式 */
+        .mytable{
+            width:800px;
+            border:1px solid black;
+            border-collapse: collapse;
+        }
+        th,td{
+            border:1px solid black;
+            text-align:center
+        }
+       
+       
+
+    </style>
+    <script src="js/util.js"></script>
+</head>
+<body>
+   
+    <script>
+        //const定义的变量为常量，定义表头
+        const columnNames = ["姓名","电话","数据操作"];
+        //数据
+        var links = [
+            {
+                name:"张三",
+                tel:"13913369770"
+            },
+            {
+                name:"里斯",
+                tel:"134131901234"
+            }
+        ]
+        //选择表格作为数据转载对象 ，在页面中构建的对象
+        var table =null ;
+        var thead = null ;
+        var tbody = null ;
+
+
+        function initTable(){
+            table = document.createElement("table");
+            thead=  document.createElement("thead");
+            tbody = document.createElement("tbody");
+            table.appendChild(thead);
+            table.appendChild(tbody);
+
+            //给table元素添加一个类样式
+            table.classList.add("mytable");
+            document.body.appendChild(table);
+
+            var addBtn = document.createElement("button");
+            addBtn.innerHTML = "新增";
+            document.body.appendChild(addBtn);
+            //给按钮添加事件
+            addBtn.addEventListener('click',addLink);
+        }
+
+        function addLink(){
+            var name = prompt("请输入用户名","");
+            var tel = prompt("请输入电话号码","");
+            if(isEmpty(name)|| isEmpty(tel)) {
+                alert("用户名和电话号码不能为空");
+                return ;
+            }
+            //验证，联系人的姓名不能重复（以name作为唯一判定条件）
+            if(isExists(name,links)) {
+                alert("该用户已经存在，不能添加！！！");
+                return ;
+            }
+            //创建对象
+            var link = new Object();
+            link.name = name;
+            link.tel = tel;
+            links.push(link);
+            reRenderTbody();
+            alert("联系人添加成功！！！")
+        }
+
+        //重新渲染数据
+        function reRenderTbody(){
+             //清空tbody
+             tbody.innerHTML="";
+            //数据已经发生变化
+            loadTbody();
+        }
+
+        function loadThead(){
+            var tr = document.createElement("tr");
+            var th1 = document.createElement("th");
+            th1.innerText=columnNames[0];
+            var th2 = document.createElement("th");
+            th2.innerText=columnNames[1];
+            var th3 = document.createElement("th");
+            th3.innerText=columnNames[2];
+            tr.appendChild(th1);
+            tr.appendChild(th2);
+            tr.appendChild(th3);
+            thead.appendChild(tr);
+        }
+
+
+        //将links中的数据载入到页面中以tr形式展现出来
+        function loadTbody(){
+            for(var i = 0 ;i<links.length;i++) {
+                var link = links[i];
+                //构建新的元素
+                var tr = document.createElement("tr");
+                //数据是放在td标签里面的
+                var td01 = document.createElement("td");
+                td01.innerText = link.name;
+                var td02 = document.createElement("td");
+                td02.innerText = link.tel;
+                var td03 = document.createElement("td");
+                td03.innerHTML= "<input type='button' value='删除' onclick='deleteData(this)' > <input type='button' value='修改' onclick='modifyData(this)'>";
+                //设置关系
+                tr.appendChild(td01);
+                tr.appendChild(td02);
+                tr.appendChild(td03);
+                tbody.appendChild(tr);
+            }
+        }
+        initTable();
+        loadThead();
+        loadTbody();
+        function deleteData(o) {
+            if(confirm('确定删除此行数据吗?')) {
+                
+                var td  = o.parentNode;
+                //var name = td.previousElementSibling.previousElementSibling.innerHTML.trim()
+                var name = td.parentNode.firstElementChild.innerHTML.trim();
+                var index = findIndexByNameFromLinks(name,links);
+                if(index==-1) {
+                    alert("该用户不存在");
+                    return ;  
+                }
+                links.splice(index,1)
+                alert("删除成功！！！");
+                //删除对于数据的节点
+                var targetTr = td.parentNode;
+                tbody.removeChild(targetTr);
+            }
+        }
+
+        function modifyData(obj){
+            console.log("-----")
+            //电话号码
+            var tel = obj.parentNode.previousElementSibling.innerHTML.trim();
+            //装载电话的那个单元格
+            var td = obj.parentNode.previousElementSibling;
+            //为td动态添加属性tag
+            td.tag = tel ; 
+            var input= document.createElement("input");
+            input.value = tel;
+            td.innerHTML="";
+            theBtnToConfirmAndCancel(obj.parentNode);
+            td.appendChild(input);
+        }
+        function theBtnToConfirmAndCancel(td) {
+            td.innerHTML = "<input type='button' value='确定' onclick='confirmData(this)'  > <input type='button' value='取消' onclick='resetData(this)'>"
+        }
+        function confirmData(obj) {
+            console.log("***")
+            var name = obj.parentNode.parentNode.firstElementChild.innerHTML ; 
+            var tel = obj.parentNode.previousElementSibling.firstElementChild.value;
+            
+            let index = findIndexByNameFromLinks(name,links);
+
+            links[index].tel=tel ; 
+            alert("修改成功！！！！");
+            obj.parentNode.previousElementSibling.innerHTML = tel;
+            theBtnToDeleteAndUpdate(obj.parentNode);
+
+        }
+        function resetData(obj) {
+            var tel = obj.parentNode.previousElementSibling.tag;
+            obj.parentNode.previousElementSibling.innerHTML=tel;
+            //动态删除tag属性
+            delete obj.parentNode.previousElementSibling.tag
+            theBtnToDeleteAndUpdate(obj.parentNode);
+        }
+
+        function theBtnToDeleteAndUpdate(td) {
+            td.innerHTML = "<input type='button' value='删除' onclick='deleteData(this)' > <input type='button' value='修改' onclick='modifyData(this)'>"
+        }
+
+    </script>
+
+   
+</body>
+
+</html>

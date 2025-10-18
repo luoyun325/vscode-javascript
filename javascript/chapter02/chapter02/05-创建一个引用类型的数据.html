@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //创建了一个对象
+        var student={
+            name:"张三",
+            address:"江苏南京",
+            age:18,
+            sex:"男"
+        }
+
+        console.log(student,typeof student);
+
+
+        var hero = {
+            heroName:"亚瑟",
+            skillNums:3,
+            skinNum:6
+        }
+
+        console.log(hero,typeof hero);
+
+        console.log("英雄的名字："+hero.heroName)
+        console.log("英雄的皮肤数量："+hero.skinNum)
+
+        //更改英雄名字、技能数量
+        hero.heroName="干将莫邪";
+        hero.skillNums=4;
+        console.log(hero);
+
+        //去掉一个属性
+        delete hero.skinNum;
+        console.log(hero);
+
+        //添加也给英雄的价格
+
+        hero.price = 13888 ; 
+        console.log(hero);
+
+
+        
+    </script>
+</body>
+</html>

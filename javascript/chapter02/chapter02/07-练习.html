@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        //从键盘中录入一个学生信息。在控制台中打印并输出。
+
+
+        /*
+            假定学生信息由这么几个
+            姓名
+            年龄
+            爱好
+        */
+        var studentName = prompt("请输入学生姓名:","");
+        var studentAge = prompt("请输入学生年龄:","");
+        var studentHobby = prompt("请输入学生爱好:","");
+        
+        //学生对象创建完毕了。
+        var student = {
+            //只要能够使用数据的地方都可以通过变量或者表达式来替代
+            name:studentName,
+            age:studentAge,
+            hobby:studentHobby,
+            
+        }
+        //访问学生的具体信息
+        console.log("访问姓名："+student.name);
+        console.log("访问年龄："+student.age);
+        console.log("访问爱好："+student.hobby);
+        
+    </script>
+</body>
+</html>

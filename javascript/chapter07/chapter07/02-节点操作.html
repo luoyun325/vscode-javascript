@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <ul>
+        <li>aa</li>
+        <li id = "current">灌篮高手</li>
+        <li>hello</li>
+    </ul>
+
+    <div id = "box">
+
+    </div>
+    <script>
+        //var currentLi = document.querySelector("#current");
+        //console.log(currentLi.parentElement);
+
+
+        var ul = document.querySelector("ul");
+        console.log(ul.innerHTML);
+        // console.log(ul);
+
+        //移除子节点
+        //ul.removeChild(document.getElementById("current"))
+
+
+        var div = document.getElementById("box");
+
+        div.innerText="<a href='http://www.baidu.com'>baidu</a>"
+        
+    </script>
+</body>
+</html>

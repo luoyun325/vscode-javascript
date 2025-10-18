@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        function pad(n) {
+            return n < 10 ? '0' + n : n;
+        }
+        var Da=new Date();
+        var year=Da.getFullYear();
+        var month=pad(Da.getMonth()+1);
+        var day=pad(Da.getDate());
+        var hour=pad(Da.getHours());
+        var minute=pad(Da.getMinutes());
+        var second=pad(Da.getSeconds());
+        var time=year+"-"+month+"-"+day+" "+hour+":"+minute+":"+second;
+        console.log(time);
+    </script>
+</body>
+</html>

@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="./util.js"></script>
+    <style>
+        .mytable{
+            width: 800px;
+            border: 1px solid black;
+            border-collapse: collapse;
+        }
+        th,td{
+            border: 1px solid black;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+    
+    
+    <script>
+        
+        const columnName=["姓名","电话","数据操作"];
+        var links=[
+            {
+                name:"张三",
+                tel:12334566789
+            },
+            {
+                name:"李四",
+                tel:35156123456
+            }
+        ]
+
+        var table=null;
+        var thead=null;
+        var tbody=null;
+
+        function initTable(){
+            table=document.createElement("table");
+            thead=document.createElement("thead");
+            tbody=document.createElement("tbody");
+            document.body.appendChild(table);
+            table.appendChild(thead);
+            table.appendChild(tbody);
+            table.classList.add("mytable");
+
+            var addBtn=document.createElement("button");
+            addBtn.innerHTML="新增";
+            document.body.appendChild(addBtn);
+            addBtn.addEventListener('click',addLink);
+        }
+
+        function loadThead(){
+            var tr= document.createElement("tr");
+            var th1= document.createElement("th");
+            var th2= document.createElement("th");
+            var th3= document.createElement("th");
+            th1.innerText=columnName[0];
+            th2.innerText=columnName[1];
+            th3.innerText=columnName[2];
+            thead.appendChild(tr);
+            tr.appendChild(th1);
+            tr.appendChild(th2);
+            tr.appendChild(th3);
+        }
+
+        function loadTbody(){
+            for(var i=0;i<links.length;i++){
+                // var link=links[i];
+                var tr= document.createElement("tr");
+                var td1= document.createElement("td");
+                var td2= document.createElement("td");
+                var td3= document.createElement("td");
+                td1.innerText=links[i].name;
+                td2.innerText=links[i].tel;
+                td3.innerHTML="<input type='button' value='删除' onclick='deleteData(this)'> <input type='button' value='修改' onclick='change1(this)'>";
+                tbody.appendChild(tr);
+                tr.appendChild(td1);
+                tr.appendChild(td2);
+                tr.appendChild(td3);
+            }
+        }
+        
+        function deleteData(o){
+            if(confirm('确定删除此行数据吗？')){
+                var td=o.parentNode;
+
+                // var name=td.previousElementSibling.previousElementSibling.innerHTML.trim();
+                var name=td.parentNode.firstElementChild.innerHTML.trim();
+                // console.log(name)
+                var index = findIndexByNameFromLinks(name, links);
+                if (index == -1) {
+                    alert("该用户不存在");
+                    return;
+                }
+                links.splice(index, 1);
+                alert("删除成功！！！");
+
+                // 删除对于数据的节点
+                var targetTr = td.parentNode;
+                tbody.removeChild(targetTr);
+                // console.log(targetTr)
+            }
+        }
+
+        function change1(obj){
+            var tel=obj.parentNode.previousElementSibling.innerHTML.trim();
+            var td=obj.parentNode.previousElementSibling;
+            td.tag=tel;
+            var input=document.createElement("input");
+            input.value=tel;
+            td.innerHTML="";
+            change2(obj.parentNode);
+            td.appendChild(input);
+        }
+
+        function change2(td){
+            td.innerHTML="<input type='button' value='确定' onclick='confirmData(this)'> <input type='button' value='取消' onclick='resetData(this)'>";
+        }
+        function change3(td){
+            td.innerHTML="<input type='button' value='删除' onclick='deleteData(this)'> <input type='button' value='修改' onclick='change1(this)'>";
+        }
+
+        function confirmData(obj){
+            var name=obj.parentNode.parentNode.firstElementChild.innerHTML;
+            var tel=obj.parentNode.previousElementSibling.firstElementChild.value
+            let index=findIndexByNameFromLinks(name,links);
+            links[index].tel=tel;
+            alert("修改成功");
+            obj.parentNode.previousElementSibling.innerHTML=tel;
+            change3(obj.parentNode);
+        }
+        function resetData(obj) {
+            var tel = obj.parentNode.previousElementSibling.tag; 
+            obj.parentNode.previousElementSibling.innerHTML = tel; 
+            delete obj.parentNode.previousElementSibling.tag; 
+            change3(obj.parentNode); 
+        }
+
+        
+        initTable()
+        loadThead()
+        loadTbody()
+        
+
+        function addLink() {
+            var name = prompt("请输入用户名：", "");
+            var tel = prompt("请输入电话号码：", "");
+
+            if (isEmpty(name) || isEmpty(tel)) {
+                alert("用户名和电话号码不能为空");
+                return;
+            }
+        
+            // 验证：联系人姓名不能重复（以name作为唯一判断条件）
+            if (isExists(name, links)) {
+                alert("该用户已经存在，不能添加！！！");
+                return;
+            }
+        
+            // 创建对象
+            var link = new Object();
+            link.name = name;
+            link.tel = tel;
+            links.push(link);
+        
+            reRenderTbody();
+        
+            alert("联系人添加成功！！！");
+        }
+
+        function reRenderTbody() {
+            // 清空tbody
+            tbody.innerHTML = "";
+            // 重新渲染
+            loadTbody();
+        }
+        // addLink()
+        // reRenderTbody()
+    </script>
+</body>
+</html>

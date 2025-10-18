@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+       span.current{
+            color:blue;
+       }
+       /* select1~select2 :选中span.current元素的后面的所有div兄弟  ->*/
+       span.current~div{
+            background-color: deeppink;
+       }
+    </style>
+</head>
+<body>
+    <div>
+        <ul>
+            <li>
+                <div>
+                    <span>world</span>
+                </div>
+                <span class="current">南京理工大学</span>
+                <div>
+                    <span>hello</span>
+                </div>
+                <div>
+                    <span>world</span>
+                </div>
+            </li>
+            <li>
+                <div>Lorem, ipsum.</div>
+                <span class="current">南京工业大学</span>
+                <div>Lorem, ipsum.</div>
+                <div>中国</div>
+                
+            </li>
+            <li>
+                <span>南京师范大学</span>
+            </li>
+        </ul>
+        <span>今天天气真不错</span>
+    </div>
+</body>
+</html>

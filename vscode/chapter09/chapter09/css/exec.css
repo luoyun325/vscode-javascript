@@ -1,0 +1,22 @@
+.ac{
+    text-align: center;
+}
+p.content{
+    text-indent: 2em;
+    line-height: 2;
+}
+h2:first-child {
+    color:rgba(0,0,0,0.5);
+    text-shadow: 2px 5px 2px #ccc;
+    font-size:18px
+}
+h3:nth-child(2) {
+    color:rgba(0,0,0,0.3);
+    font-size:16px;
+}
+span.timer{
+    color:red;
+}
+p.date{
+    font-size:0.6em;
+}

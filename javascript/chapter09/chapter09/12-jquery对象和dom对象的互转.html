@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <ul>
+        <li id = "current">hello</li>
+    </ul>
+
+
+    <script src="js/jquery.js"></script>
+
+    <script>
+        //原生dom对象
+        let dom = document.querySelector("#current");
+        //将dom对象转换成jquery
+        let jqueryObject= $(dom);
+        console.log(jqueryObject);
+
+        //让jquery转换成dom对象
+        let primaryDomObject1 = jqueryObject[0];
+        //使用jquery提供的方法
+        let primaryDomObject2 = jqueryObject.get(0);
+        console.log(primaryDomObject1,primaryDomObject2,primaryDomObject1===primaryDomObject2)
+       
+
+        //jquery对象和dom对象的属性和方法是不能混用。
+        
+    </script>
+</body>
+</html>

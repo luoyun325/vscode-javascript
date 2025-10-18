@@ -1,0 +1,74 @@
+div.a{
+    float: right;
+    width: 450px;
+    height: 30px;
+}
+div.b>div.c{
+    float: left;
+    line-height: 30px;
+}
+div.b>div.img{
+    width: 20px;
+    height: 20px;
+    background-image: url("./images/icon.gif");
+    float: left;
+    margin-left: 5px;
+    margin-right: 5px;
+    margin-top: 4px;
+}
+div.b>div.img1{
+    background-position: -5px -4px;
+}
+div.b>div.img2{
+    background-position: -45px -4px;
+}
+div.b>div.img3{
+    background-position: -88px -4px;
+}
+div.b>div.img4{
+    background-position: -132px -4px;
+}
+div.d{
+    float: left;
+    line-height: 30px;
+}
+input.e{
+    margin-left: 5px;
+}
+.time{
+    clear: both;
+    float: right;
+    margin-top: 35px;
+    margin-right: 205px;
+}
+div.f{
+    float: left;
+    margin-top: 7px;
+}
+div.f ul li{
+    float: left;
+}
+li.a{
+    margin-left: 25px;
+}
+li.b{
+    margin-left: 35px;
+}
+li.c{
+    margin-left: 20px;
+}
+li.d{
+    margin-left: 20px;
+}
+li.e{
+    margin-left: 38px;
+}
+li.f{
+    margin-left: 35px;
+}
+li.g{
+    margin-left: 20px;
+}
+li.h{
+    margin-left: 20px;
+}

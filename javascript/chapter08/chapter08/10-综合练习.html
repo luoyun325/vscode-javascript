@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        div.container{
+            width:1080px;
+            height:420px;
+            margin:0px auto;
+            position: relative;
+        }
+        div.imgsub{
+            width:1080px;
+            height:420px;
+            display:none;
+        }
+        div.active{
+            display:block;
+        }
+        div.numsub {
+            width:200px;
+            height:30px;
+            position: absolute;
+            bottom:10px;
+            left:500px;
+        }
+        div.numsub div.num{
+            width:30px;
+            height:30px;
+            border: 1px solid rgb(119, 228, 18); 
+            float:left;
+            margin-right:2px;
+            text-align: center;
+            line-height: 30px;
+            border-radius: 15px;
+            color:rgb(151, 24, 24);
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    
+    <div class="container">
+        <div class="imgsub active"> <img src="./images/1.jpg"></div>
+        <div class="imgsub"><img src="./images/2.jpg"></div>
+        <div class="imgsub"><img src="./images/3.jpg"></div>
+        <div class="imgsub"><img src="./images/4.jpg"></div>
+        <div class="numsub">
+            <div class="num">1</div>
+            <div class="num">2</div>
+            <div class="num">3</div>
+            <div class="num">4</div>
+        </div>
+    </div>
+    <script>
+        //索引号
+        var currentIndex=0;
+        var intervalValue ;
+        //获取所有的数字的div
+        var numsDivs = document.getElementsByClassName("num");
+        //获取所有的图片的div
+        var imgsubDivs = document.getElementsByClassName("imgsub");
+        //为每个数字div绑定事件。
+        for(var i  = 0 ;i<numsDivs.length;i++) {
+            let index = i ; 
+            //鼠标移入时，显示该图片
+            numsDivs[i].addEventListener('mouseover',function(){
+                //清空定时器
+                clearInterval(intervalValue);
+                resetNumStyle();
+                this.style.background="#14c9e0";
+                hideAllImages();
+                imgsubDivs[index].classList.add("active");
+            })
+            numsDivs[i].addEventListener('mouseout',function(){
+                this.style.background="";
+                currentIndex=index+1;
+                //重新开启定时器
+                intervalValue = setInterval(autoPlay,1000);
+            })
+        }
+        function hideAllImages(){
+            for(var i  = 0 ;i<imgsubDivs.length;i++) { 
+                imgsubDivs[i].classList.remove("active");
+            }
+        }
+
+        function resetNumStyle(){
+            for(var i  = 0 ;i<numsDivs.length;i++) { 
+                numsDivs[i].style.background="";
+            }
+        }
+        function autoPlay(){
+            //索引置零
+            if(currentIndex>3) {
+                currentIndex= 0 ;
+            }
+            hideAllImages();
+            resetNumStyle();
+            numsDivs[currentIndex].style.background="#14c9e0";
+            imgsubDivs[currentIndex].classList.add("active");
+            currentIndex++ ;
+        }
+       //启动定时器
+       intervalValue = setInterval(autoPlay,1000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id= "target">杨汉森</div>
+    <div>张三</div>
+    <div>里斯</div>
+    <div>王五</div>
+
+    <input type="text" name="season" value="春">
+    <input type="text" name="season" value= "夏">
+    <input type="text" name="season" value= "秋">
+    <input type="text" name="season" value= "冬">
+    <br>
+        
+    <button onclick="test01()">根据id寻找</button>
+    <button onclick="test02()">根据标签名获取数据</button>
+    <button onclick="test03()">根据name名称获取数据</button> <br>
+
+    <nav id = "showArea">
+        
+    </nav>
+
+
+
+    <script>
+
+        function test01(){
+            var div = document.getElementById("target");
+            var showArea= document.getElementById("showArea");
+            //将获取到的数据显示到指定的区域中
+            showArea.innerHTML = div.innerHTML
+        }
+        
+        function test02(){
+            var content= "" ; 
+            //该方法返回时一个数组
+            var divs = document.getElementsByTagName("div");
+            for(var i = 0 ;i<divs.length;i++) {
+                content = content + divs[i].innerHTML +"<br/>"
+            } 
+            var showArea= document.getElementById("showArea");
+            //将获取到的数据显示到指定的区域中
+            showArea.innerHTML = content;
+        }
+        function test03(){
+            var content= "" ; 
+            var inputs  = document.getElementsByName("season");
+            for(var i = 0 ; i<inputs.length;i++) {
+               content = content + inputs[i].value +"<br/>"
+            }
+
+            var showArea= document.getElementById("showArea");
+            //将获取到的数据显示到指定的区域中
+            showArea.innerHTML = content;
+        }
+
+
+    </script>
+
+</body>
+</html>

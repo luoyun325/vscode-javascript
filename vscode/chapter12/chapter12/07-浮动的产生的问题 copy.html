@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        div.parent{
+            width:900px;
+            border:2px solid black;
+            /* 父容器在计算高度时（由内容决定）：但是这个内容不包含浮动的元素的 */
+
+            /* 解决方式1：给父元素一个高度 （不是最优！） */
+            /* height: 500px; */
+        }
+        div.parent>div{
+            width:200px;
+            height:300px;
+            /* 
+                浮动的元素会脱离标准流,从而失去原来的位置
+            */
+            float:left;
+
+        }
+        div.parent>div.s1 {
+            background-color: aqua;
+            height: 500px;
+        }
+        div.parent>div.s2 {
+            background-color: red;
+            height: 400px;
+        }
+        div.parent>div.s3 {
+            background-color: green;
+            height: 300px;
+        }
+
+        div.space{
+            height:0;
+            clear:both;
+        }
+
+        div.header{
+            width:100%;
+            height:100px;
+            background-color: blueviolet;
+        }
+
+    </style>
+
+</head>
+<body>
+    <div class="parent">
+        <div class="s1"></div>
+        <div class="s2"></div>
+        <div class="s3"></div>
+       
+    </div>
+    <div class="space"></div>
+    
+    <div class="header"></div>
+
+</body>
+</html>

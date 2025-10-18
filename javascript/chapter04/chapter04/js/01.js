@@ -1,0 +1,19 @@
+
+
+var s1 = {
+    name:"zhangan",
+    age:15
+}
+
+var s2 = s1 ; 
+
+
+s2.name="lisi";
+s2.age=99 ; 
+
+
+//请直接说出结果
+console.log(s1.name,s1.age);
+
+
+

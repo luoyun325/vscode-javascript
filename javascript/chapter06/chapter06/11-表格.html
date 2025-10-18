@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <table border="1"  width="300px">
+        <tbody>
+            <tr>
+                <td>编号</td>
+                <td>姓名</td>
+            </tr>
+
+            <tr id = "currentTr">
+                <td>1</td>
+                <td>张三</td>
+            </tr>
+            <tr>
+                <td>2</td>
+                <td>李四</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <button onclick="test()">测试1</button>
+
+
+    <script>
+        function test(){
+            //var table = document.getElementsByTagName("table")[0];
+            //获取table的子节点
+            //var tbody = table.children[0];
+            //console.log(tbody.lastElementChild);
+            var currentTr = document.getElementById("currentTr");
+            //console.log(currentTr)
+            // console.log(currentTr.nextSibling);
+            // console.log(currentTr.nextElementSibling)
+
+            // console.log(currentTr.previousSibling)
+            // console.log(currentTr.previousElementSibling)
+
+            // console.log(currentTr.childElementCount);
+            // console.log(currentTr.childNodes.length)
+
+            console.log(currentTr.nodeType === Node.ELEMENT_NODE)
+            console.log("元素节点的类型:"+Node.ELEMENT_NODE);
+            console.log("文本节点的类型:"+Node.TEXT_NODE);
+            console.log("属性节点的类型:"+Node.ATTRIBUTE_NODE);
+            console.log("注释节点的类型:"+Node.COMMENT_NODE);
+            console.log("当前节点的类型："+currentTr.nodeType)
+            console.log("当前节点的第一个子节点的类型"+currentTr.firstChild.nodeType)
+            //html:属性是依托在元素节点上的
+            let att_node = currentTr.attributes;
+            console.log(att_node["id"].nodeType);
+        }
+
+    </script>
+</body>
+</html>

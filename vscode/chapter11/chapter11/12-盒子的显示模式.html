@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        span{
+            width:200px;
+            height:200px;
+            background-color: red;
+            /* 将行盒变成块盒 */
+            display: block;
+        }
+
+        div{
+            width:300px;
+            height:300px;
+            background-color: aquamarine;
+            /* 将盒子的显示为行盒 */
+            display: block;
+        }
+
+        /* 行块盒：inline-block,既有行的特征，又有块的特征 */
+
+        input{
+            width:300px;
+            height:30px;
+        }
+
+
+        i{
+            width:100px;
+            height:30px;
+            background-color: bisque;
+            /* 将显示模式变成行内块 */
+            display: inline-block;
+        }
+
+    </style>
+</head>
+<body>
+    <span>
+
+    </span>
+
+    <div>
+        123123
+    </div>
+
+    <input type="text"><input type="text">
+
+
+    <i>中国</i>    <i>美国国</i>     <i>日本</i>
+
+    
+</body>
+</html>

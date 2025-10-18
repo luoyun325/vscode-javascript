@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        div#showArea{
+            border: solid 1px black;
+        }
+    </style>
+</head>
+<body>
+    <div id="target">张三</div>
+
+    <input type="text" name="season" value="春">
+    <input type="text" name="season" value="夏">
+    <input type="text" name="season" value="秋">
+    <input type="text" name="season" value="冬">
+
+    <button onclick="text01()">根据id寻找</button>
+    <button onclick="text02()">根据标签名获取数据</button>
+    <button onclick="text03()">根据name名获取数据</button>
+
+    <div id="showArea"></div>
+
+    <script>
+        function text01(){
+            var div=document.getElementById("target");
+            var showArea=document.getElementById("showArea");
+            showArea.innerHTML=div.innerHTML;
+        }
+        function text02(){
+            var main="";
+            var inputs=document.getElementsByTagName("input");
+            for(var i=0;i<inputs.length;i++){
+                main=main+inputs[i].value+"<br/>";
+            }
+            var shawArea=document.getElementById("showArea");
+            showArea.innerHTML=main;
+        }
+        function text03(){
+            var main="";
+            var na=document.getElementsByName("season");
+            for(i=0;i<na.length;i++){
+                main=main+na[i].value;
+            }
+            var showArea=document.getElementById("showArea");
+            showArea.innerHTML=main;
+        }
+    </script>
+</body>
+</html>

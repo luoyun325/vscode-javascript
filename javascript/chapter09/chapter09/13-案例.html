@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>制作帮助中心问答特效 </title>
+    <script type="text/javascript" src="./js/jquery.js" ></script>
+    <style>
+        .hover{
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body> 
+  <h1>如何使用叮当网购物？</h1>
+  <ul style='display:none;'>
+  	<li><font color='#FF0000'>方法一:</font>注册成为网站会员</li>
+    <li><font color='#FF0000'>方法二:</font>使用合作企业账号登录、如新浪微博、QQ、人人网账户</li>
+  </ul>
+
+
+
+  <script type="text/javascript">
+        $(document).ready(function(){
+            // 给元素添加类选择
+            $("h1").addClass("hover");
+            $("h1").css("color","red")
+                   .css("background","pink")
+                   .css("width","800px")
+                   .css("height","80px")
+                   .css("line-height","80px")
+                   .css("text-align","center");
+            $("h1").click(function(){
+                //this，dom对象
+                $(this).next().css("display","block")
+            })
+        })
+  </script>
+</body>
+</html>

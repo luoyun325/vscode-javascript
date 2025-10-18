@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+
+        // var sayHello=function (){
+        //     console.log("hello");
+        // }
+
+        //之前sayHello所对应的函数被下面的函数给覆盖了
+        // var sayHello=function(a,b){
+        //     console.log(a,b);
+        //     console.log("world");
+        // }
+
+        //js中调用函数，不一定非得参数都传递
+        // sayHello(1,2,3,4,5,6,7);
+
+
+        //要求写一个函数，能够将传入的值做求和操作。
+
+
+        function add(num1,num2) {
+
+            //在函数体内部由一个属性arguments,它是一个伪数组。它表示用户实际传入的参数
+            //console.log(arguments.length)
+
+            //函数名.length:这个函数期望用户传递参数的个数
+            if(add.length===arguments.length) {
+                return num1+num2;
+            }else if(arguments.length>2) {
+                var sum = 0 ; 
+                for(var i = 0 ;i<arguments.length;i++) {
+                        console.log(arguments[i]);
+                        sum = sum+arguments[i];
+                }
+                return sum ; 
+            }else{
+                return num1;
+            }
+        }
+
+        var result = add(1);
+
+        console.log(result)
+
+    </script>
+</body>
+</html>

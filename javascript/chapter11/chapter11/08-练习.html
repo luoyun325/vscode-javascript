@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>增减购物车商品信息 </title>
+    <script type="text/javascript" src="./js/jquery.js"></script>
+    <style type="text/css">
+        * {
+            font-size: 12px;
+        }
+    </style>
+    
+</head>
+
+<body>
+    <table border="1" cellpadding="0" cellspacing="0">
+        <tr>
+            <th><input type='checkbox' id="all" />全选</th>
+            <th>商品信息</th>
+            <th>宜美惠价</th>
+            <th>数量</th>
+            <th>操作</th>
+
+        </tr>
+
+        <tr class="tr_0">
+            <td>
+                <input name="subItem" type="checkbox" value="" />
+            </td>
+            <td>
+                <img src="images/sang.gif" class="products" /><a href="#">天堂雨伞</a>
+            </td>
+            <td>￥32.9元
+            </td>
+            <td>
+                <img src="images/subtraction.gif" width="20" height="20" />
+                <input type="text" class="quantity" value="1" />
+                <img src="images/add.gif" width="20" height="20" />
+            </td>
+            <td>
+                <a href="#" class="del">删1除</a>
+            </td>
+        </tr>
+        <tr>
+            <td>
+                <input name="subItem" type="checkbox" value="" />
+            </td>
+            <td>
+                <img src="images/iphone.gif" class="products" /><a href="#">苹果手机iphone5</a>
+            </td>
+            <td>￥3339元
+            </td>
+            <td>
+                <img src="images/subtraction.gif" width="20" height="20" />
+                <input type="text" class="quantity" value="1" />
+                <img src="images/add.gif" width="20" height="20" />
+            </td>
+            <td>
+                <a href="#" class="del">删2除</a>
+            </td>
+        </tr>
+
+    </table>
+
+    <a href="#" class="add">添加</a>
+    <a href="#" id="deleteAll">删除</a>
+
+
+    <script type="text/javascript">
+        $(function(){
+            //删除操作
+            $(".del").on({
+                'click':function(){
+                    let deleteTr = $(this).parent().parent();
+                    deleteTr.detach();
+                }
+            })
+           
+        
+            $("#all").click(function(){
+                //$('[name="subItem"]').attr("checked",this.checked);
+                $('[name="subItem"]').attr("hello","helloworld");
+                $('[name="subItem"]').prop("checked",$(this).prop("checked"));
+            })
+
+            $(".add").on({
+                'click':function(){
+                    //正常情况下，数据肯定重新构建
+                    let tr_html = $("tr:eq(1)").clone(true);
+                    //var tr = $("<tr>"+tr_html+"</tr>");
+                    $("tbody").append(tr_html);
+                }
+            })
+        })
+    </script>
+</body>
+
+</html>

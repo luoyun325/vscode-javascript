@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=\, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        div.parent{
+            width:900px;
+            background-color: red;
+            
+        }
+        div.s1 {
+            background-color: aqua;
+            width:200px;
+            height: 300px;
+            margin-top:30px;
+            float:left;
+        }
+       
+        div.header{
+            width:400px;
+            height:50px;
+            background-color: rebeccapurple;
+        }
+
+        /* 
+            总结：双伪元素法，可以防止边框塌陷
+        */
+        .clearfix:before,.clearfix::after{
+            content:'';
+            display: table;
+        }
+        .clearfix::after{
+            clear:both;
+        }
+
+        
+    </style>
+</head>
+<body>
+    
+    <div class="parent clearfix">
+        <div class="s1"></div>
+    </div>
+
+
+    <div class="header"></div>
+</body>
+</html>

@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        var provinces = [] 
+        provinces["江苏省"]= ["南京","苏州","常州","淮安"]
+        provinces["安徽省"]= ["合肥","马鞍山","滁州","芜湖"]
+
+
+        for(var province in provinces) {
+            console.log(province)
+            var citys = provinces[province];
+            for(var i =0;i<citys.length;i++) {
+                console.log(citys[i])
+            }
+            console.log("--------------------------")
+        }
+
+
+
+    </script>
+</body>
+</html>

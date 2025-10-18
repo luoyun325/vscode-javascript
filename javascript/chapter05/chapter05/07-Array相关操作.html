@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        var array = [] ;
+        //push()向数组的末尾添加元素
+        array.push("张三");
+        array.push("李四");
+        array.push("王五");
+        console.log(array);
+        //unshift(el):向数组的最前面添加元素
+        array.unshift("hello");
+        array.unshift("world");
+        array.unshift("helloworld");
+        console.log(array);
+        
+        console.log("------------------")
+        //删除最后一个元素
+
+        var el = array.pop();
+        console.log("被弹出元素:"+el);
+        console.log(array);
+
+        console.log("************")
+
+        let val = array.shift();
+        console.log("移除的第一个元素是："+val)
+        console.log(array);
+    </script>
+</body>
+</html>
